@@ -1591,3 +1591,6 @@ dd,
 .brand .brand-mark { width:38px;height:38px;flex:0 0 38px;padding:0;overflow:hidden;border-radius:10px;background:#1e40af;box-shadow:none; }
 .brand-mark img { width:100%;height:100%;object-fit:cover;display:block; }
 .mfa-login .brand em {color:#315fe0;}
+.top > .crumb + .account {
+    margin-left: auto;
+}
