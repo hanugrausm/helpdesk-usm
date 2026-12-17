@@ -11,6 +11,7 @@
             <label>Prioritas<select v-model="priority"><option value="">Semua prioritas</option>@foreach(\App\Models\Ticket::PRIORITIES as $key=>$name)<option value="{{ $key }}">{{ $name }}</option>@endforeach</select></label>
             <button class="btn primary" :disabled="busy">Cari</button>
         </form>
+        <div class="pad" role="status"><span class="prio high">Prioritas tinggi</span> <strong data-high-count>@{{ highPriorityCount }}</strong> tiket pada halaman ini</div>
         <ul class="items">
             <li v-for="t in tickets" :key="t.id">
                 <div><a class="ticket-title" :href="t.url">@{{ t.title }}</a><small>@{{ t.number }} · @{{ t.category }}</small></div>
@@ -26,7 +27,7 @@
     @if(auth()->user()->role==='mahasiswa')
     <form class="card stack narrow" v-on:submit.prevent="save">
         <h2>Buat tiket</h2>
-        <label>Judul<input v-model="form.title" minlength="5" required maxlength="120"><small>@{{ form.title.length }}/120 karakter</small></label>
+        <label>Judul<input v-model="form.title" minlength="5" required maxlength="120"><small>@{{ titleLength }}/120 karakter</small></label>
         <div class="pair">
             <label>Kategori<select v-model="form.category_id" required><option value="">Pilih kategori</option>@foreach($categories as $cat)<option value="{{ $cat->id }}">{{ $cat->name }}</option>@endforeach</select></label>
             <label>Prioritas<select v-model="form.priority">@foreach(\App\Models\Ticket::PRIORITIES as $key=>$name)<option value="{{ $key }}">{{ $name }}</option>@endforeach</select></label>

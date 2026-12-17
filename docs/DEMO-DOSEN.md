@@ -41,7 +41,7 @@ Ketik alamat langsung di bilah alamat agar pemeriksaan oleh server terlihat. Di 
 | Bagian | Lokasi implementasi |
 | --- | --- |
 | MVC | TicketController, model Ticket dan resources/views/tickets |
-| MVP | public/js/mvp.js memisahkan Collection, View, Presenter dan repository |
+| MVP | public/js/mvp.js memisahkan Collection, View dan repository; public/js/ticket-presenter.js memuat Presenter independen |
 | MVVM | public/js/mvvm.js memakai data reaktif, computed, watch dan v-model |
 | API sesi | TicketApiController dan prefix api pada routes/web.php |
 | Hak akses objek | app/Policies/TicketPolicy.php dan Ticket::visibleTo |

@@ -1,4 +1,4 @@
-'use strict';
+import { TicketPresenter } from './ticket-presenter.js';
 const TicketModel = Backbone.Model.extend({});
 const TicketCollection = Backbone.Collection.extend({ model: TicketModel });
 const TicketView = Backbone.View.extend({
@@ -61,48 +61,6 @@ const TicketView = Backbone.View.extend({
         }
     },
 });
-class TicketPresenter {
-    constructor(model, view, repository) {
-        this.model = model;
-        this.view = view;
-        this.repository = repository;
-        this.page = 1;
-        this.filters = {};
-        this.sequence = 0;
-        view.on('filter', (filters) => {
-            this.filters = filters;
-            this.load(1);
-        });
-        view.on('page', (delta) => this.load(this.page + delta));
-    }
-    async load(page = 1) {
-        const id = ++this.sequence;
-        this.view.state('Memuat…');
-        try {
-            const { data, meta } = await this.repository.list({
-                ...this.filters,
-                page,
-            });
-            if (id !== this.sequence) return;
-            this.page = meta.current_page;
-            this.model.reset(data);
-            this.view.renderItems(this.model.toJSON());
-            this.view.state(
-                meta.total +
-                    ' tiket · Halaman ' +
-                    this.page +
-                    ' / ' +
-                    meta.last_page,
-                meta,
-            );
-        } catch (error) {
-            if (id !== this.sequence) return;
-            this.model.reset([]);
-            this.view.renderItems([]);
-            this.view.state(error.message);
-        }
-    }
-}
 const repository = {
     async list(params) {
         const url =

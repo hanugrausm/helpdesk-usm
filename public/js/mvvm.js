@@ -25,10 +25,16 @@ Vue.createApp({
         };
     },
     computed: {
+        highPriorityCount() {
+            return this.tickets.filter((ticket) => ticket.priority === 'high').length;
+        },
+        titleLength() {
+            return this.form.title.length;
+        },
         canSave() {
             return (
-                this.form.title.trim().length >= 5 &&
-                this.form.description.trim().length >= 10 &&
+                this.form.title.trim().length >= 5 && this.titleLength <= 120 &&
+                this.form.description.trim().length >= 10 && this.form.description.length <= 2000 &&
                 !!this.form.category_id
             );
         },

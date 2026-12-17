@@ -1,0 +1,30 @@
+{
+  "tested_date_wib": "2026-12-17",
+  "environment": "isolated local SQLite, PHP CLI, Chromium Playwright",
+  "phpunit": {
+    "passed": 40,
+    "assertions": 421
+  },
+  "presenter": {
+    "passed": 5,
+    "failed": 0
+  },
+  "module_scenarios": {
+    "M01": "GET /tickets sebagai tamu diarahkan ke /login.",
+    "M02": "Password salah: pesan generik, tetap di halaman masuk.",
+    "M03": "Login berhasil, logout HTTP 302, API setelah logout HTTP 401.",
+    "M04": "POST web 302; satu record dibuat dan owner berasal dari sesi, bukan user_id kiriman.",
+    "M05": "Judul pendek HTTP 422; jumlah record tidak berubah.",
+    "M06": "Kategori tidak ada HTTP 422; tidak ada insert.",
+    "M07": "Edit berhasil; ID sama melewati assigned, in_progress, resolved, closed melalui role yang sah.",
+    "M08": "DELETE 302; soft delete tercatat dan detail tidak tersedia (404).",
+    "M09": "Akun lain: detail/edit/update/delete serta API detail ditolak HTTP 403.",
+    "M10": "GET /api/tickets tanpa sesi menghasilkan HTTP 401 JSON.",
+    "M11": "API filter status + prioritas HTTP 200, setiap hasil hanya milik sesi.",
+    "M12": "API input prioritas invalid HTTP 422 beserta errors.priority, data tidak berubah.",
+    "M13": "MVP filter AND tepat, nol hasil, request jaringan gagal terlihat, muat ulang pulih.",
+    "M14": "Vue create sukses satu record, form reset, counter judul dan computed high cocok dengan daftar.",
+    "M15": "Judul bertag tampil literal di Blade, Backbone, Vue; script tidak dieksekusi.",
+    "M16": "Mutasi browser context tanpa token yang sah ditolak HTTP 419; tidak ada insert."
+  }
+}

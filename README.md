@@ -1,6 +1,8 @@
 # Helpdesk USM
 
-Web pelaporan gangguan TI dengan Laravel 13.44.1, SQLite, autentikasi sesi, serta antarmuka Blade (MVC), Backbone.js (MVP) dan Vue 3 (MVVM). Contoh penerapan routing dan middleware mengacu pada materi Sub-CPMK0613.
+Web pelaporan gangguan TI dengan Laravel 13.44.1, SQLite, autentikasi sesi, serta antarmuka Blade (MVC), Backbone.js (MVP) dan Vue 3 (MVVM). Contoh penerapan routing dan middleware mengacu pada materi Sub-CPMK0613 dan Modul Praktikum Pemrograman Framework USM (29 Oktober 2026).
+
+Versi aset lokal: Backbone.js 1.6.0, Underscore 1.13.7, jQuery 3.7.1, dan Vue 3.5.13. Composer 2 menggunakan composer.lock. Node.js 18+ diperlukan hanya untuk fake-view test MVP (tidak wajib untuk menjalankan website dan tidak perlu npm install untuk test tersebut).
 
 ## Memulai
 
@@ -9,7 +11,7 @@ Gunakan PHP CLI 8.4.1 atau lebih baru. Dari direktori yang berisi artisan, jalan
     php setup-local.php
     php artisan serve --no-reload
 
-Pada Windows tersedia JALANKAN-WINDOWS.bat. Arsip sudah menyertakan vendor dan semua aset antarmuka. Pada salinan Git tanpa vendor, jalankan composer install terlebih dahulu. Lihat [instalasi, akun, dan migrasi](MULAI-DI-SINI.txt) serta [panduan demonstrasi](docs/DEMO-DOSEN.md).
+Pada Windows tersedia JALANKAN-WINDOWS.bat. Aset antarmuka tersedia secara lokal di public/. Pada salinan Git atau paket update tanpa vendor, jalankan composer install terlebih dahulu apabila vendor belum tersedia. Lihat [instalasi, akun, dan migrasi](MULAI-DI-SINI.txt) serta [panduan demonstrasi](docs/DEMO-DOSEN.md).
 
 ## Alur penanganan
 
@@ -24,8 +26,17 @@ Bukti JPG, PNG atau PDF disimpan di storage/app/private dan diunduh lewat route 
     php artisan route:list -v
     php artisan route:list -v --path=admin-panel
     php artisan test
+    npm run test:mvp
 
 PHPUnit memakai SQLite di memori sesuai phpunit.xml. Jalankan pengujian tanpa variabel eksternal DB_DATABASE atau cache konfigurasi produksi. Skenario baru memeriksa pemisahan akses, validasi, transisi, lampiran, notifikasi, laporan, dan pencarian lintas halaman.
+
+## Dokumentasi akademik
+
+- [Arsitektur MVC/MVP/MVVM, ERD dan workflow](docs/ARSITEKTUR.md).
+- [Kontrak tiga endpoint JSON](docs/API.md).
+- [Matriks 16 skenario uji akhir dan hasil verifikasi](docs/PENGUJIAN-AKHIR.md).
+- [Checklist UAS, rancangan demo dan draft refleksi](docs/PERSIAPAN-UAS.md).
+- [Panduan demonstrasi routing dan middleware](docs/DEMO-DOSEN.md).
 
 ## Batas penggunaan
 

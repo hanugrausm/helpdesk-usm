@@ -15,5 +15,5 @@
     </div>
 </div>
 @foreach(['jquery-3.7.1.min','underscore-1.13.7.min','backbone-1.6.0.min'] as $script)<script src="{{ asset('vendor/'.$script.'.js') }}"></script>@endforeach
-<script src="{{ asset('js/mvp.js') }}"></script>
+<script type="module" src="{{ asset('js/mvp.js') }}"></script>
 @endsection
