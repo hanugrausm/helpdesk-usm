@@ -43,6 +43,7 @@ Route::middleware(['auth', 'log.akses', 'aktif'])->group(function () {
         Route::post('/pengguna', [AdminController::class, 'storeUser'])->name('users.store');
         Route::put('/pengguna/{user}', [AdminController::class, 'updateUser'])->name('users.update');
         Route::delete('/pengguna/{user}', [AdminController::class, 'deleteUser'])->name('users.delete');
+        Route::patch('/pengguna/{user}/pulihkan', [AdminController::class, 'restoreUser'])->name('users.restore');
         Route::get('/kategori', [AdminController::class, 'categories'])->name('categories');
         Route::post('/kategori', [AdminController::class, 'storeCategory'])->name('categories.store');
         Route::put('/kategori/{category}', [AdminController::class, 'updateCategory'])->name('categories.update');

@@ -15,13 +15,19 @@ class AdminController extends Controller
 {
     public function users(Request $request)
     {
-        $q = $request->validate(['q' => 'nullable|string|max:120'])['q'] ?? '';
-        $users = User::whereNull('archived_at')->when($q !== '', fn ($b) => $b->where(
-            fn ($search) => $search->where('name', 'like', "%$q%")->orWhere('email', 'like', "%$q%")->orWhere('username', 'like', "%$q%")
-        ))
+        $filters = $request->validate(['q' => 'nullable|string|max:120', 'tab' => 'nullable|in:daftar,arsip']);
+        $q = $filters['q'] ?? '';
+        $tab = $filters['tab'] ?? 'daftar';
+        $archived = $tab === 'arsip';
+        $users = User::query()
+            ->when($archived, fn ($query) => $query->whereNotNull('archived_at'), fn ($query) => $query->whereNull('archived_at'))
+            ->when($q !== '', fn ($query) => $query->where(fn ($search) => $search
+                ->where('name', 'like', "%$q%")
+                ->orWhere($archived ? 'archived_email' : 'email', 'like', "%$q%")
+                ->orWhere($archived ? 'archived_username' : 'username', 'like', "%$q%")))
             ->orderBy('name')->paginate(12)->withQueryString();
 
-        return view('admin.users', compact('users', 'q'));
+        return view('admin.users', compact('users', 'q', 'tab'));
     }
 
     public function storeUser(Request $request)
@@ -30,7 +36,7 @@ class AdminController extends Controller
             $request->merge(['username' => strtolower(trim($request->input('username')))]);
         }
         $data = $request->validate([
-            'username' => ['nullable', 'string', 'min:3', 'max:40', 'regex:/^[a-z0-9_.-]+$/', 'unique:users,username'],
+            'username' => ['nullable', 'string', 'min:1', 'max:40', 'regex:/^[a-z0-9_.-]+$/', 'unique:users,username'],
             'name' => 'required|string|max:90', 'email' => 'required|email|max:180|unique:users,email',
             'role' => ['required', Rule::in(array_keys(User::ROLES))], 'password' => 'required|string|min:8|max:72',
         ]);
@@ -49,7 +55,7 @@ class AdminController extends Controller
             $request->merge(['username' => strtolower(trim($request->input('username')))]);
         }
         $data = $request->validate([
-            'username' => ['sometimes', 'required', 'string', 'min:3', 'max:40', 'regex:/^[a-z0-9_.-]+$/', Rule::unique('users', 'username')->ignore($user)],
+            'username' => ['sometimes', 'required', 'string', 'min:1', 'max:40', 'regex:/^[a-z0-9_.-]+$/', Rule::unique('users', 'username')->ignore($user)],
             'name' => 'required|string|max:90', 'active' => 'required|boolean',
             'role' => ['required', Rule::in(array_keys(User::ROLES))],
             'password' => 'nullable|string|min:8|max:72',
@@ -121,6 +127,45 @@ class AdminController extends Controller
         });
 
         return to_route('admin.users')->with('success', 'Pengguna berhasil diarsipkan. Email dan username dapat digunakan kembali.');
+    }
+
+    public function restoreUser(Request $request, User $user)
+    {
+        abort_if($user->archived_at === null, 403);
+        if (is_string($request->input('username'))) {
+            $request->merge(['username' => strtolower(trim($request->input('username')))]);
+        }
+        if (is_string($request->input('email'))) {
+            $request->merge(['email' => trim($request->input('email'))]);
+        }
+        $data = $request->validate([
+            'email' => ['required', 'email', 'max:180', Rule::unique('users', 'email')->ignore($user)],
+            'username' => ['required', 'string', 'min:1', 'max:40', 'regex:/^[a-z0-9_.-]+$/', Rule::unique('users', 'username')->ignore($user)],
+            'password' => ['required', 'string', 'min:8', 'max:72', 'confirmed'],
+        ], [
+            'email.unique' => 'Email sudah digunakan akun lain. Gunakan email berbeda.',
+            'username.unique' => 'Username sudah digunakan akun lain. Pilih username berbeda.',
+        ]);
+
+        DB::transaction(function () use ($user, $data) {
+            $current = User::lockForUpdate()->findOrFail($user->id);
+            abort_if($current->archived_at === null, 403);
+            // Jangan menimpa atau menggabungkan akun baru yang memakai kredensial lama.
+            $current->email = $data['email'];
+            $current->username = $data['username'];
+            $current->password = $data['password'];
+            $current->remember_token = null;
+            $current->email_verified_at = null;
+            $current->archived_at = null;
+            $current->archived_email = null;
+            $current->archived_username = null;
+            $current->active = true;
+            $current->save();
+            DB::table('sessions')->where('user_id', $current->id)->delete();
+            DB::table('password_reset_tokens')->where('email', $current->email)->delete();
+        });
+
+        return to_route('admin.users')->with('success', 'Pengguna telah dipulihkan. Akun dapat masuk dengan kata sandi baru.');
     }
 
     public function categories()

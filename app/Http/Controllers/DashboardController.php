@@ -56,7 +56,7 @@ class DashboardController extends Controller
             $request->merge(['username' => strtolower(trim($request->input('username')))]);
         }
         $data = $request->validate([
-            'username' => ['sometimes', 'required', 'string', 'min:3', 'max:40', 'regex:/^[a-z0-9_.-]+$/', Rule::unique('users', 'username')->ignore($request->user())],
+            'username' => ['sometimes', 'required', 'string', 'min:1', 'max:40', 'regex:/^[a-z0-9_.-]+$/', Rule::unique('users', 'username')->ignore($request->user())],
             'name' => 'required|string|max:90', 'program_studi' => 'nullable|string|max:100',
             'current_password' => 'nullable|required_with:password|current_password',
             'password' => 'nullable|string|min:8|max:72|confirmed',

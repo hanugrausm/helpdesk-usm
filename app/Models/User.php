@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -23,19 +24,23 @@ class User extends Authenticatable
     {
         static::creating(function (User $user) {
             if (! $user->username) {
-                $base = strtolower(explode('@', $user->email)[0]);
-                $base = trim(substr(preg_replace('/[^a-z0-9_.-]+/', '', $base), 0, 30), '.-');
-                if (strlen($base) < 3) {
-                    $base = 'user';
-                }
-                $username = $base;
-                $i = 2;
-                while (static::where('username', $username)->exists()) {
-                    $username = $base.'-'.$i++;
-                }
-                $user->username = $username;
+                $user->username = static::suggestUsername($user->name);
             }
         });
+    }
+
+    public static function suggestUsername(string $name): string
+    {
+        $firstName = preg_split('/\s+/u', trim($name), 2)[0] ?? '';
+        $base = trim(substr(preg_replace('/[^a-z0-9_.-]+/', '', strtolower(Str::ascii($firstName))), 0, 30), '.-');
+        $base = $base !== '' ? $base : 'user';
+        $username = $base;
+        $i = 2;
+        while (static::whereRaw('LOWER(username) = ?', [$username])->exists()) {
+            $username = $base.'-'.$i++;
+        }
+
+        return $username;
     }
 
     protected function casts(): array
