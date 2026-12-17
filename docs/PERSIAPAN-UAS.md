@@ -20,15 +20,9 @@
 5. MVVM (40 detik): v-model, counter judul, computed high, filter dan create via API.
 6. Penutup (40 detik): pengujian Laravel, pengayaan RBAC, arsip, SLA, backup, dan deployment. Jangan tampilkan password atau isi file .env.
 
-## Bahan refleksi (draft; wajib disesuaikan dengan pemahaman dan pengalaman sendiri)
+## Refleksi pribadi dan integritas pengerjaan
 
-Pengembangan Helpdesk USM berangkat dari modul praktikum yang menggunakan satu proyek untuk mempelajari tiga pola arsitektur. Laravel MVC dipertahankan sebagai fondasi karena routing, controller, model Eloquent dan Blade menyediakan alur request yang dapat ditelusuri. Validasi tidak hanya dilakukan pada tampilan, tetapi juga melalui Form Request. Policy dan query scope menjaga pemisahan data berdasarkan kepemilikan, peran, dan penugasan.
-
-Panel Backbone menggunakan pendekatan MVP dengan Presenter eksplisit. View menangani event serta menampilkan hasil, sedangkan Presenter mengatur filter dan pagination melalui repository. Pengujian menggunakan fake model, view, dan repository menunjukkan bahwa logika Presenter dapat diperiksa tanpa bergantung pada DOM. Panel Vue menggunakan pendekatan MVVM melalui reactive state, v-model, computed serta watch. Counter karakter, jumlah tiket prioritas tinggi pada halaman aktif, dan validasi antarmuka menunjukkan bagaimana perubahan state dapat langsung memengaruhi tampilan. Ketiga pola tetap memanfaatkan API serta database yang sama.
-
-Pengayaan proyek mengubah portal mandiri menjadi layanan dengan pelapor, admin dan petugas. Status tiket mengikuti aturan yang lebih ketat dibandingkan contoh awal; pengguna tidak dapat langsung menyatakan tiket selesai tanpa proses penanganan. Fitur arsip pengguna menjaga keterkaitan riwayat, sedangkan pengaturan sistem dan cadangan data meningkatkan pengelolaan aplikasi. Pengujian otomatis membantu membuktikan operasi normal, validasi negatif dan penolakan akses lintas akun. Walaupun demikian, sistem belum siap untuk penggunaan produksi kampus tanpa evaluasi keamanan tambahan, misalnya pemindaian lampiran, audit konfigurasi deployment, dan prosedur pemulihan yang diuji berkala. Keberhasilan test tidak berarti seluruh risiko telah dihilangkan.
-
-**Catatan integritas:** draft ini disusun dengan bantuan AI. Ubah bagian refleksi menjadi penjelasan sendiri tentang hal yang benar-benar kamu pahami dan lakukan. Catat bantuan AI secara jujur, termasuk bantuan pengembangan, review, debugging, pengujian dan dokumentasi, serta ikuti kebijakan dosen. Jangan menampilkan data pribadi atau kredensial operasional ketika demo.
+Refleksi 200–300 kata harus diperiksa dan disesuaikan dengan pemahaman dan pengalaman penulis. Bantuan AI digunakan dalam pengembangan, debugging, testing dan dokumentasi proyek; penulis perlu menjelaskan implementasi serta mengikuti kebijakan dosen.
 
 ## Pertanyaan latihan dosen
 

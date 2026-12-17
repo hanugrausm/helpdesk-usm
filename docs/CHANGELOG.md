@@ -1,5 +1,9 @@
 # Riwayat pengembangan Helpdesk USM
 
+## Finalisasi paket pengumpulan
+- Posisi profil Dosen tetap rata kanan saat notifikasi disembunyikan.
+- Dokumentasi, workflow pengujian, dan aset web disertakan dalam ZIP source code.
+
 ## Identitas visual final
 - Logo orisinal Helpdesk USM, favicon tab browser, ikon shortcut, dan branding login/sidebar.
 

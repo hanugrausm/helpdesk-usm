@@ -18,7 +18,7 @@ if ($missing) {
     stopSetup('Aktifkan ekstensi di php.ini untuk CLI lalu jalankan ulang: '.implode(', ', $missing).'. Cek lokasi dengan php --ini.');
 }
 if (!is_file('vendor/autoload.php')) {
-    stopSetup('Folder vendor tidak lengkap. Ekstrak ulang ZIP atau jalankan composer install.');
+    stopSetup('Dependensi Composer belum tersedia. Jalankan composer install --no-interaction --prefer-dist.');
 }
 foreach (['bootstrap/cache','storage/framework/cache/data','storage/framework/sessions','storage/framework/views','storage/logs','storage/app/private'] as $dir) {
     if (!is_dir($dir) && !mkdir($dir, 0775, true)) {

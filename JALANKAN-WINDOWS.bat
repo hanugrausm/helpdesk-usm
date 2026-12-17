@@ -8,6 +8,19 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
+if not exist "vendor\autoload.php" (
+    where composer >nul 2>nul
+    if errorlevel 1 (
+        echo Composer 2 belum ditemukan. Pasang Composer dahulu.
+        pause
+        exit /b 1
+    )
+    call composer install --no-interaction --prefer-dist
+    if errorlevel 1 (
+        pause
+        exit /b 1
+    )
+)
 php setup-local.php
 if errorlevel 1 (
     pause

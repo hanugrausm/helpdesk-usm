@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/apple-touch-icon.png') }}?v=2">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}?v=2">
     <link rel="stylesheet" href="{{ asset('fonts/icons.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
     <script src="{{ asset('js/app.js') }}" defer></script>
 </head>
 <body>
