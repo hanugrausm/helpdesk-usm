@@ -29,3 +29,11 @@ Thumbs.db
 !/.env.example
 
 .helpdesk-backup.lock
+
+# Local encrypted backup / temporary database files must never be committed.
+*.hdb
+*.hdb.*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal

@@ -6,7 +6,7 @@
 <section class="card stack">
     <h2>Selamat datang, {{ auth()->user()->name }}</h2>
     <p>Evaluasi penerapan MVC, MVP, dan MVVM, dokumentasi sistem, serta hasil pengujian proyek.</p>
-    <div class="flash info">Demo menggunakan data fiktif yang disimpan dalam sesi login. Pengguna, tiket asli, dan konfigurasi server tidak dapat diubah dari portal.</div>
+    <div class="flash info">Demo menggunakan SQLite in-memory terpisah dengan snapshot data fiktif dalam sesi login. Pengguna, tiket asli, dan konfigurasi server tidak dapat diubah dari portal.</div>
 </section>
 <section class="stats academic-stats">
     <a class="card metric" href="{{ route('academic.document',['page'=>'pengujian']) }}"><div><span>PHPUnit</span><b>{{ $results['phpunit']['passed'] }}/{{ $results['phpunit']['passed'] }}</b><small>{{ $results['phpunit']['assertions'] }} assertions</small></div><i class="icon-circle-check-big tile green"></i></a>
@@ -21,6 +21,9 @@
 <h2>Materi & demonstrasi</h2>
 <div class="academic-grid">
 @foreach([
+    ['Interactive Testing Lab','CRUD, workflow antar-role dan API Playground','academic.lab',[]],
+    ['Rubrik penilaian','Simulasi skor berbobot sesuai modul','academic.rubric',[]],
+    ['Changelog','Riwayat pengembangan project','academic.document',['page'=>'changelog']],
     ['MVC','Laravel · routing, controller, Blade','academic.mvc',[]],
     ['MVP','Backbone.js · Presenter dan filter','academic.mvp',[]],
     ['MVVM','Vue.js · binding, computed, dan form','academic.mvvm',[]],

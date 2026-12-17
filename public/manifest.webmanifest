@@ -1,0 +1,15 @@
+{
+  "name": "Helpdesk USM",
+  "short_name": "Helpdesk USM",
+  "description": "Portal layanan TI kampus dan pengelolaan tiket Helpdesk USM",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#172554",
+  "icons": [
+    {"src": "images/helpdesk-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "images/helpdesk-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

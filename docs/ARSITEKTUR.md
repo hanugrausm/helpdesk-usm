@@ -166,4 +166,10 @@ Panel Vue menggunakan pendekatan MVVM untuk membandingkan cara pembaruan antarmu
 - Dosen: portal akademik, dokumen dan demo sesi fiktif; tidak mengakses data tiket asli.
 - Mahasiswa dan Petugas: akses mengikuti kepemilikan dan penugasan.
 
-Demo akademik menggunakan controller Laravel dengan data sesi terpisah, bukan Eloquent untuk data latihan. Panel Backbone dan Vue memakai komponen yang sama dengan panel operasional tetapi endpoint berbeda. Diagram Eloquent sebelumnya menggambarkan aplikasi operasional.
+Demo akademik menggunakan controller Laravel dan model Eloquent Ticket pada koneksi SQLite in-memory terpisah; snapshot hanya berada di sesi. Panel Backbone dan Vue memakai komponen yang sama dengan panel operasional tetapi endpoint berbeda. Diagram ERD lengkap menggambarkan aplikasi operasional. Laboratorium hanya membuat tabel tiket latihan minimal; scope dan TicketPolicy yang digunakan adalah kode aktual.
+
+## Pengayaan terbaru
+
+- Audit events merupakan tabel riwayat terpisah; menyimpan aktor, jenis operasi, target dan perubahan yang disaring, dibatasi 5.000 event terbaru.
+- Owner MFA merupakan tabel registrasi terpisah: secret terenkripsi dengan APP_KEY, hash recovery code, dan langkah waktu terakhir. Tidak termasuk paket backup yang dapat dipindah antarinstalasi.
+- Koneksi SQLite latihan selalu in-memory dan dibuat eksplisit, tidak mengubah koneksi database utama; hanya Owner/Dosen boleh mengakses route akademik.

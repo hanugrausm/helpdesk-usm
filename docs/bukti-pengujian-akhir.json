@@ -2,8 +2,8 @@
   "tested_date_wib": "2026-12-17",
   "environment": "isolated local SQLite, PHP CLI, Chromium Playwright",
   "phpunit": {
-    "passed": 45,
-    "assertions": 511
+    "passed": 51,
+    "assertions": 617
   },
   "presenter": {
     "passed": 5,
@@ -11,21 +11,21 @@
   },
   "module_scenarios": {
     "M01": "GET /tickets sebagai tamu diarahkan ke /login.",
+    "M10": "GET /api/tickets tanpa sesi menghasilkan HTTP 401 JSON.",
     "M02": "Password salah: pesan generik, tetap di halaman masuk.",
-    "M03": "Login berhasil, logout HTTP 302, API setelah logout HTTP 401.",
     "M04": "POST web 302; satu record dibuat dan owner berasal dari sesi, bukan user_id kiriman.",
     "M05": "Judul pendek HTTP 422; jumlah record tidak berubah.",
     "M06": "Kategori tidak ada HTTP 422; tidak ada insert.",
     "M07": "Edit berhasil; ID sama melewati assigned, in_progress, resolved, closed melalui role yang sah.",
     "M08": "DELETE 302; soft delete tercatat dan detail tidak tersedia (404).",
     "M09": "Akun lain: detail/edit/update/delete serta API detail ditolak HTTP 403.",
-    "M10": "GET /api/tickets tanpa sesi menghasilkan HTTP 401 JSON.",
     "M11": "API filter status + prioritas HTTP 200, setiap hasil hanya milik sesi.",
     "M12": "API input prioritas invalid HTTP 422 beserta errors.priority, data tidak berubah.",
     "M13": "MVP filter AND tepat, nol hasil, request jaringan gagal terlihat, muat ulang pulih.",
     "M14": "Vue create sukses satu record, form reset, counter judul dan computed high cocok dengan daftar.",
     "M15": "Judul bertag tampil literal di Blade, Backbone, Vue; script tidak dieksekusi.",
-    "M16": "Mutasi browser context tanpa token yang sah ditolak HTTP 419; tidak ada insert."
+    "M16": "Mutasi browser context tanpa token yang sah ditolak HTTP 419; tidak ada insert.",
+    "M03": "Login berhasil, logout HTTP 302, API setelah logout HTTP 401."
   },
   "phpunit_cases": [
     {
@@ -110,6 +110,42 @@
       "suite": "ExampleTest",
       "test": "test_the_application_redirects_root_to_tickets",
       "assertions": 2,
+      "result": "LULUS"
+    },
+    {
+      "suite": "FinalEnhancementTest",
+      "test": "test_lab_eloquent_crud_workflow_policy_and_isolation",
+      "assertions": 40,
+      "result": "LULUS"
+    },
+    {
+      "suite": "FinalEnhancementTest",
+      "test": "test_monitor_and_audit_are_owner_only_and_credentials_are_not_logged",
+      "assertions": 14,
+      "result": "LULUS"
+    },
+    {
+      "suite": "FinalEnhancementTest",
+      "test": "test_totp_vector_and_owner_activation_login_and_single_use_recovery",
+      "assertions": 31,
+      "result": "LULUS"
+    },
+    {
+      "suite": "FinalEnhancementTest",
+      "test": "test_mfa_restore_resets_installation_bound_keys_and_preserves_audit",
+      "assertions": 7,
+      "result": "LULUS"
+    },
+    {
+      "suite": "FinalEnhancementTest",
+      "test": "test_owner_mfa_shell_reset_requires_confirmation",
+      "assertions": 7,
+      "result": "LULUS"
+    },
+    {
+      "suite": "FinalEnhancementTest",
+      "test": "test_mfa_backup_requires_second_factor_when_enabled",
+      "assertions": 7,
       "result": "LULUS"
     },
     {
@@ -308,14 +344,14 @@
   ],
   "lecturer_portal_browser": {
     "passed": [
-      "login redirect",
-      "5 live checks",
-      "results matrix",
-      "MVP filter",
-      "MVVM create",
-      "MVC shared session",
-      "production ticket count unchanged"
+      "Login Dosen dan lima uji langsung lulus.",
+      "API Playground: CRUD, 422, 403, 404 dan workflow antar-role lulus; tiket produksi tidak berubah.",
+      "Rubrik menghitung bobot 100 dan reset; changelog tampil.",
+      "Komponen MVP dan MVVM tetap berfungsi dengan backend Eloquent latihan; MVC membaca data yang sama.",
+      "Owner Health, MFA aktivasi, audit tanpa kunci, login dua faktor dengan recovery lulus."
     ],
     "environment": "Chromium/isolated SQLite"
-  }
+  },
+  "fresh_database_install": "LULUS (migrate --seed pada SQLite baru)",
+  "ci": "Workflow tersedia; belum dijalankan oleh GitHub"
 }

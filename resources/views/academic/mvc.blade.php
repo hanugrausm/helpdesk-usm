@@ -2,7 +2,7 @@
 @section('title','Demo MVC')
 @section('content')
 <div class="heading"><div><h1>Demo MVC</h1><p>Laravel · Model, View, Controller</p></div><a href="{{ route('academic.index') }}" class="btn">Kembali ke portal</a></div>
-<div class="flash info">Tiket latihan berada dalam sesi login, bukan tabel tiket produksi. Data yang dibuat juga muncul di demo MVP dan MVVM.</div>
+<div class="flash info">Tiket latihan diolah dengan Eloquent pada SQLite in-memory terpisah dan snapshot sesi, bukan tabel tiket produksi. Data yang dibuat juga muncul di demo MVP dan MVVM.</div>
 <section class="card stack">
     <h2>Daftar tiket latihan</h2>
     @foreach($rows as $ticket)

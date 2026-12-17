@@ -136,6 +136,7 @@ class BackupService
                     }
                 }
                 // Invalidate all existing authentication state.
+                DB::table('owner_mfa')->delete();
                 DB::table('sessions')->delete();
                 DB::table('password_reset_tokens')->delete();
                 DB::table('jobs')->delete();

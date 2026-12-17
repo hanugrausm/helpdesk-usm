@@ -28,7 +28,7 @@ Proses berikutnya mempertahankan data. Tidak perlu MySQL atau npm run dev.
 
 AKUN LATIHAN LOKAL
 
-Administrator        admin@example.test
+Owner                admin@example.test
 Petugas TI           petugas@example.test       (Dimas Putra)
 Petugas TI kedua     sari@example.test          (Sari Wijaya)
 Mahasiswa            alya@example.test
@@ -51,7 +51,7 @@ MEMAKAI DATA PROYEK SEBELUMNYA
    ada dan mempertahankan akun, sandi, serta tiket lama. Data contoh 36 tiket
    hanya muncul pada instalasi kosong. Riwayat lama tidak dibuat secara fiktif.
    Waktu yang tersimpan pada data lama dipertahankan apa adanya. Web memakai WIB.
-4. Login admin dan periksa jumlah tiket. Untuk arsip awal yang dikirim, terdapat
+4. Login Owner dan periksa jumlah tiket. Untuk arsip awal yang dikirim, terdapat
    17 tiket berstatus menunggu. Jangan menjalankan migrate:fresh pada data ini.
 
 JIKA ADA KENDALA
@@ -73,3 +73,5 @@ JIKA ADA KENDALA
 
 Panduan demonstrasi dan lokasi kode ada di docs\DEMO-DOSEN.md.
 Perintah pengujian otomatis adalah php artisan test.
+
+Portal Dosen: akun dosen dibuat nonaktif dengan nama Krida Pandu Gunata, S.Pd., M.Kom. Owner menentukan kata sandi dan mengaktifkan akun melalui menu Pengguna.

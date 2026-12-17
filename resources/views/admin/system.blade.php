@@ -42,6 +42,7 @@
         <form class="stack" method="post" action="{{ route('admin.system.backup') }}">
             @csrf
             <label>Password akun Owner saat ini<input type="password" name="current_password" autocomplete="current-password" required></label>
+            @if(app(\App\Services\OwnerMfa::class)->enabled(auth()->id()))<label>Kode 2FA atau pemulihan<input type="password" name="code" maxlength="40" autocomplete="one-time-code" required></label>@endif
             <label>Passphrase cadangan<input type="password" name="password" minlength="12" maxlength="128" autocomplete="new-password" required><small>Minimal 12 karakter; simpan secara terpisah agar file bisa dipulihkan.</small></label>
             <label>Ulangi passphrase<input type="password" name="password_confirmation" minlength="12" maxlength="128" autocomplete="new-password" required></label>
             <button class="btn primary"><i class="icon-download" aria-hidden="true"></i>Unduh backup (.hdb)</button>
@@ -59,6 +60,7 @@
             <label>File backup<input type="file" name="backup_file" accept=".hdb,application/octet-stream" required></label>
             <label>Passphrase cadangan<input name="password" type="password" minlength="12" maxlength="128" autocomplete="off" required></label>
             <label>Password akun Owner saat ini<input type="password" name="current_password" autocomplete="current-password" required></label>
+            @if(app(\App\Services\OwnerMfa::class)->enabled(auth()->id()))<label>Kode 2FA atau pemulihan<input type="password" name="code" maxlength="40" autocomplete="one-time-code" required></label>@endif
             <label>Ketik PULIHKAN<input name="confirmation" required placeholder="PULIHKAN" autocomplete="off"></label>
             <label class="system-check"><input type="checkbox" name="acknowledgement" value="1" required><span>Saya telah menyimpan backup terbaru dan memahami data saat ini akan diganti.</span></label>
             <button class="btn danger-solid"><i class="icon-rotate-ccw" aria-hidden="true"></i>Pulihkan backup</button>

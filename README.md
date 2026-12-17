@@ -57,3 +57,17 @@ Batas paket 12 MiB dan 20.000 baris, tanpa pemotongan data, untuk menghindari pe
 ## Akses Owner dan Dosen
 
 Migrasi mempromosikan akun Admin aktif dengan username hans menjadi Owner, tanpa mengganti kredensial. Jika ada data tetapi akun tersebut tidak ditemukan, migrasi berhenti agar akun lain tidak dipromosikan tanpa izin. Instalasi baru memiliki Owner demo dari seeder. Akun Dosen Krida Pandu Gunata, S.Pd., M.Kom. dibuat nonaktif dengan sandi acak. Owner membuka Pengguna, memilih akun Dosen, mengatur sandi dan status Aktif. Username awal dosen (dosen-2 bila sudah dipakai). Portal /akademik berisi dokumen, hasil uji dan latihan MVC/MVP/MVVM terpisah dari tiket asli. Backup generasi lama tanpa Owner tidak dapat dipulihkan langsung setelah perubahan role; buat backup baru setelah upgrade.
+
+## Finalisasi sistem
+
+- Portal Dosen: Interactive Testing Lab dan API Playground memakai SQLite in-memory, Eloquent Ticket dan TicketPolicy asli, snapshot sesi (maksimum 30 tiket). Workflow contoh terpisah dari notifikasi dan lampiran operasional. Rubrik interaktif tidak menyimpan nilai resmi.
+- Owner: Audit trail menyimpan maksimal 5.000 peristiwa terbaru dan hanya metadata perubahan; System Health menunjukkan status dan ruang bebas filesystem volume yang digunakan lampiran, bukan kuota Railway. Panel tidak menggantikan monitoring eksternal ketika aplikasi tidak dapat diakses.
+- 2FA Owner opsional (TOTP 6 digit/30 detik, dengan setup manual). Simpan delapan recovery code sekali pakai offline. Kode yang dipakai tidak bisa digunakan lagi. Backup/restore memerlukan 2FA jika aktif. Secret dienkripsi dengan APP_KEY; jangan ubah APP_KEY sembarangan. Jika HP dan semua kode hilang, operator server yang sah dapat menjalankan `php artisan helpdesk:reset-owner-2fa hans` secara interaktif. Tidak ada endpoint bypass web.
+- Audit trail tidak masuk backup, tetap tersimpan pada volume selama restore di instalasi yang sama. Registrasi 2FA juga tidak tercadangkan dan direset saat restore; aktifkan ulang setelahnya.
+- Workflow GitHub Actions menjalankan instalasi baru, PHPUnit, dan fake-view test pada push/pull request. Tidak membutuhkan secret tambahan. Hasil CI baru tersedia setelah workflow berjalan di repository; kuota/actions mengikuti pengaturan GitHub, jangan aktifkan pembayaran otomatis bila ingin gratis.
+
+Changelog: [docs/CHANGELOG.md](docs/CHANGELOG.md).
+
+## Identitas visual
+
+Logo Helpdesk USM dibuat khusus untuk project ini. Favicon ICO dan PNG, apple-touch-icon, logo antarmuka serta ikon manifest 192/512 px tersedia secara lokal. Manifest menyediakan metadata ikon shortcut web pada browser yang mendukungnya; tidak ada service worker atau mode offline. Logo bukan lambang resmi universitas.

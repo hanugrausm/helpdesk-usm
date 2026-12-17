@@ -120,6 +120,7 @@ class AdminController extends Controller
             $assigned = Ticket::where('assignee_id', $current->id)->whereIn('status', Ticket::ACTIVE);
             foreach ($assigned->get() as $ticket) {
                 $ticket->events()->create(['user_id' => $request->user()->id, 'label' => 'Penugasan dilepas karena akun petugas diarsipkan']);
+                \App\Services\AuditTrail::record('ticket.unassigned','ticket #'.$ticket->id,['assignee_id'=>['from'=>$current->id,'to'=>null],'status'=>['from'=>$ticket->status,'to'=>'open']]);
             }
             $assigned->update(['assignee_id' => null, 'status' => 'open']);
 

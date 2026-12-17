@@ -118,4 +118,17 @@ Pengujian otomatis dapat dijalankan dengan `php artisan test --filter=TicketFeat
 
 ## API demo akademik
 
-Owner dan Dosen dapat mengakses GET/POST /akademik/demo/api. Data tersimpan hanya dalam sesi, maksimal 30 tiket latihan. GET menggunakan q, status, priority dan page; POST memvalidasi kategori contoh (1–3), judul, deskripsi, prioritas dan menolak status, assignee_id serta user_id yang dikirim. Dosen tidak dapat mengakses API tiket asli. Reset melalui portal menghapus hanya data demo dalam sesi.
+Owner dan Dosen dapat mengakses GET/POST /akademik/demo/api. Data diolah dengan Eloquent pada SQLite in-memory terpisah lalu snapshot disimpan dalam sesi, maksimal 30 tiket (termasuk yang ditarik). GET menggunakan q, status, priority dan page; POST memvalidasi kategori contoh (1–3), judul, deskripsi, prioritas dan menolak status, assignee_id serta user_id yang dikirim. Dosen tidak dapat mengakses API tiket asli. Reset melalui portal menghapus hanya data demo dalam sesi.
+
+### Playground CRUD dan workflow
+
+| Method | Endpoint demo | Fungsi |
+|---|---|---|
+| GET | /akademik/demo/api | Search, filter, pagination |
+| GET | /akademik/demo/api/{id} | Detail sesuai aktor |
+| POST | /akademik/demo/api | Buat tiket mahasiswa |
+| PUT | /akademik/demo/api/{id} | Ubah tiket menunggu oleh pemilik |
+| DELETE | /akademik/demo/api/{id} | Soft delete oleh pemilik saat menunggu (204) |
+| PATCH | /akademik/demo/api/{id} | assign, start, resolve, close, reopen |
+
+Parameter actor pada demo saja: alya, bima, admin, petugas (default alya). Tidak mengubah autentikasi. Request mutasi membutuhkan CSRF; role Dosen/Owner dari sesi asli wajib. Aksi resolve memerlukan solution 10–2000 karakter. Akses lintas pemilik menghasilkan 403; tiket yang ditarik 404; validasi gagal 422. API operasional tidak menerima actor untuk memalsukan identitas.

@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', fn () => redirect()->route(auth()->check() ? 'dashboard' : 'tickets.index'))->name('home');
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
+    Route::get('/login/verifikasi', [\App\Http\Controllers\OwnerMfaController::class,'challenge'])->name('mfa.challenge');
+    Route::post('/login/verifikasi', [\App\Http\Controllers\OwnerMfaController::class,'verify'])->middleware('throttle:5,1')->name('mfa.verify');
     Route::post('/login', [AuthController::class, 'store'])->middleware(['throttle:5,1', 'log.akses'])->name('login.store');
 });
 
@@ -55,6 +57,11 @@ Route::middleware(['auth', 'log.akses', 'aktif'])->group(function () {
             Route::get('/laporan/csv', [AdminController::class, 'csv'])->name('csv');
         });
         Route::prefix('admin')->name('admin.')->middleware('cek.role:owner')->group(function () {
+            Route::get('/2fa',[\App\Http\Controllers\OwnerMfaController::class,'index'])->name('mfa');
+            Route::post('/2fa',[\App\Http\Controllers\OwnerMfaController::class,'enable'])->middleware('throttle:5,1')->name('mfa.enable');
+            Route::delete('/2fa',[\App\Http\Controllers\OwnerMfaController::class,'disable'])->middleware('throttle:5,1')->name('mfa.disable');
+            Route::get('/audit',[\App\Http\Controllers\OwnerMonitorController::class,'audit'])->name('audit');
+            Route::get('/health',[\App\Http\Controllers\OwnerMonitorController::class,'health'])->name('health');
             Route::get('/log', [AdminController::class, 'logs'])->name('logs');
             Route::get('/sistem', [SystemController::class, 'index'])->name('system');
             Route::put('/sistem', [SystemController::class, 'update'])->name('system.update');
@@ -73,13 +80,19 @@ Route::middleware(['auth', 'log.akses', 'aktif'])->group(function () {
 
     Route::prefix('akademik')->name('academic.')->middleware('cek.role:owner,dosen')->group(function () {
         Route::get('/', [AcademicController::class, 'index'])->name('index');
-        Route::get('/{page}', [AcademicController::class, 'document'])->whereIn('page', ['arsitektur','api','pengujian','panduan'])->name('document');
+        Route::get('/{page}', [AcademicController::class, 'document'])->whereIn('page', ['arsitektur','api','pengujian','panduan','changelog'])->name('document');
+        Route::view('/rubrik','academic.rubric')->name('rubric');
+        Route::get('/lab', [AcademicController::class,'lab'])->name('lab');
         Route::get('/demo/mvc', [AcademicController::class, 'mvc'])->name('mvc');
         Route::post('/demo/mvc', [AcademicController::class, 'storeMvc'])->name('mvc.store');
         Route::get('/demo/mvp', [AcademicController::class, 'mvp'])->name('mvp');
         Route::get('/demo/mvvm', [AcademicController::class, 'mvvm'])->name('mvvm');
         Route::get('/demo/api', [AcademicController::class, 'list'])->name('api');
         Route::post('/demo/api', [AcademicController::class, 'store'])->name('api.store');
+        Route::get('/demo/api/{id}', [AcademicController::class,'detail'])->whereNumber('id')->name('api.detail');
+        Route::put('/demo/api/{id}', [AcademicController::class,'update'])->whereNumber('id')->name('api.update');
+        Route::delete('/demo/api/{id}', [AcademicController::class,'delete'])->whereNumber('id')->name('api.delete');
+        Route::patch('/demo/api/{id}', [AcademicController::class,'transition'])->whereNumber('id')->name('api.transition');
         Route::delete('/demo', [AcademicController::class, 'reset'])->name('reset');
     });
 });

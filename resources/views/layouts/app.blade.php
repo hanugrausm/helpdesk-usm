@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title','Beranda') · {{ config('app.name') }}</title>
+    <meta name="theme-color" content="#172554">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon-32.png') }}?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/apple-touch-icon.png') }}?v=2">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}?v=2">
     <link rel="stylesheet" href="{{ asset('fonts/icons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -28,12 +33,18 @@
     ];
     if($me->role==='owner') $groups['Sistem']=[
         ['admin.logs','history','Log akses','admin.logs'],
+        ['admin.audit','clipboard-check','Audit trail','admin.audit'],
+        ['admin.health','activity','System Health','admin.health'],
+        ['admin.mfa','shield-check','Keamanan 2FA','admin.mfa'],
         ['admin.system','settings','Pengaturan sistem','admin.system*'],
     ];
     if($me->role!=='admin') $groups['Praktikum']=[['mvp.index','panels-top-left','Panel MVP','mvp.index'],['mvvm.index','layers','Panel MVVM','mvvm.index']];
     if($me->role==='dosen') $groups=[];
     if(in_array($me->role,['owner','dosen'],true)) $groups['Akademik']=[
         ['academic.index','layout-dashboard','Portal akademik','academic.index'],
+        ['academic.lab','flask-conical','Testing Lab & API','academic.lab'],
+        ['academic.rubric','clipboard-check','Rubrik penilaian','academic.rubric'],
+        ['academic.document','history','Changelog','academic.document', ['page'=>'changelog']],
         ['academic.document','book-open','Arsitektur & ERD','academic.document', ['page'=>'arsitektur']],
         ['academic.document','code','Dokumentasi API','academic.document', ['page'=>'api']],
         ['academic.document','circle-check-big','Hasil pengujian','academic.document', ['page'=>'pengujian']],
