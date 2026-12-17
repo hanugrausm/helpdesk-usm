@@ -12,7 +12,7 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    public const ROLES = ['admin' => 'Administrator', 'petugas' => 'Petugas TI', 'mahasiswa' => 'Mahasiswa'];
+    public const ROLES = ['owner' => 'Owner', 'admin' => 'Administrator', 'dosen' => 'Dosen', 'petugas' => 'Petugas TI', 'mahasiswa' => 'Mahasiswa'];
 
     protected $attributes = ['role' => 'mahasiswa', 'active' => true];
 
@@ -61,6 +61,42 @@ class User extends Authenticatable
     public function displayName(): string
     {
         return $this->name.($this->archived_at ? ' (diarsipkan)' : '');
+    }
+
+    public static function provisionLecturer(): void
+    {
+        if (static::where('role', 'dosen')->exists()) {
+            return;
+        }
+        $email = 'dosen@example.test';
+        if (static::where('email', $email)->exists()) {
+            $email = 'dosen-'.strtolower(Str::random(12)).'@example.test';
+        }
+        $user = new static([
+            'name' => 'Krida Pandu Gunata, S.Pd., M.Kom.',
+            'username' => static::suggestUsername('dosen'),
+            'email' => $email,
+            'password' => Str::random(64),
+        ]);
+        $user->role = 'dosen';
+        $user->active = false;
+        $user->save();
+    }
+
+    public function managesTickets(): bool
+    {
+        return in_array($this->role, ['owner', 'admin'], true);
+    }
+
+    public function managedRoles(): array
+    {
+        return array_intersect_key(self::ROLES, array_flip($this->role === 'owner'
+            ? ['admin', 'dosen', 'petugas', 'mahasiswa'] : ['petugas', 'mahasiswa']));
+    }
+
+    public function canManageUser(User $target): bool
+    {
+        return $this->managesTickets() && ! $this->is($target) && isset($this->managedRoles()[$target->role]);
     }
 
     public function roleName(): string

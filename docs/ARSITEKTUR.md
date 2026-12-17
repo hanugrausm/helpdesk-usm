@@ -158,3 +158,12 @@ stateDiagram-v2
 Laravel MVC mengelompokkan model data, pengendali permintaan, dan tampilan server. Route memilih controller; model Eloquent menyediakan query dan relasi; Blade menyusun HTML. Pola ini sesuai untuk portal utama yang memerlukan aturan akses dan validasi terpusat. Pada panel Backbone, pemisahan MVP dibuat lebih eksplisit: View bersifat pasif dan hanya menerima event atau menjalankan render. Presenter menentukan filter, pagination, urutan permintaan, serta kapan tampilan diperbarui. Model atau repository dapat diganti menggunakan fake sehingga logikanya dapat diuji tanpa DOM atau jaringan.
 
 Panel Vue menggunakan pendekatan MVVM untuk membandingkan cara pembaruan antarmuka. Data dan metode menjadi state ViewModel, sedangkan template menggunakan v-model, interpolasi, v-on, dan computed. Jumlah tiket prioritas tinggi serta counter karakter dihitung secara reaktif. Berbeda dengan MVP yang memerlukan Presenter memanggil View secara eksplisit, perubahan state Vue memicu pembaruan tampilan secara otomatis. Ketiga implementasi tetap menggunakan Laravel dan sumber data SQLite yang sama; API menegakkan otorisasi dan validasi server. Dengan demikian, perbandingan berfokus pada pemisahan tanggung jawab, bukan pada pemilihan database maupun penggantian aturan bisnis. Frontend yang menyembunyikan menu atau memfilter hasil tidak menggantikan autentikasi, middleware, Policy, dan pembatasan query pada backend.
+
+## Pembagian akses versi akhir
+
+- Owner: hak administrasi lama, konfigurasi sistem, backup/restore, log, dan portal akademik.
+- Admin: pengelolaan mahasiswa/petugas, tiket, kategori dan laporan operasional. Tidak mengelola Owner, Admin lain maupun Dosen.
+- Dosen: portal akademik, dokumen dan demo sesi fiktif; tidak mengakses data tiket asli.
+- Mahasiswa dan Petugas: akses mengikuti kepemilikan dan penugasan.
+
+Demo akademik menggunakan controller Laravel dengan data sesi terpisah, bukan Eloquent untuk data latihan. Panel Backbone dan Vue memakai komponen yang sama dengan panel operasional tetapi endpoint berbeda. Diagram Eloquent sebelumnya menggambarkan aplikasi operasional.

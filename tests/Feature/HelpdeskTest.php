@@ -177,8 +177,10 @@ class HelpdeskTest extends TestCase
         }
         $this->actingAs($this->agent)->get('/petugas')->assertOk();
         $this->actingAs($this->admin);
-        foreach (['/admin-panel', '/admin/pengguna', '/admin/kategori', '/admin/laporan', '/admin/log'] as $url) {
+        foreach (['/admin-panel', '/admin/pengguna', '/admin/kategori', '/admin/laporan'] as $url) {
             $this->get($url)->assertOk();
         }
+        $this->getJson('/admin/log')->assertForbidden();
+        $this->actingAs(User::factory()->create(['role'=>'owner']))->get('/admin/log')->assertOk();
     }
 }

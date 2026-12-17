@@ -20,6 +20,7 @@ class AdminController extends Controller
         $tab = $filters['tab'] ?? 'daftar';
         $archived = $tab === 'arsip';
         $users = User::query()
+            ->when($request->user()->role === 'admin', fn ($query) => $query->where(fn ($q) => $q->whereIn('role', ['mahasiswa','petugas'])->orWhere('id', $request->user()->id)))
             ->when($archived, fn ($query) => $query->whereNotNull('archived_at'), fn ($query) => $query->whereNull('archived_at'))
             ->when($q !== '', fn ($query) => $query->where(fn ($search) => $search
                 ->where('name', 'like', "%$q%")
@@ -38,7 +39,7 @@ class AdminController extends Controller
         $data = $request->validate([
             'username' => ['nullable', 'string', 'min:1', 'max:40', 'regex:/^[a-z0-9_.-]+$/', 'unique:users,username'],
             'name' => 'required|string|max:90', 'email' => 'required|email|max:180|unique:users,email',
-            'role' => ['required', Rule::in(array_keys(User::ROLES))], 'password' => 'required|string|min:8|max:72',
+            'role' => ['required', Rule::in(array_keys($request->user()->managedRoles()))], 'password' => 'required|string|min:8|max:72',
         ]);
         $user = new User;
         $user->fill($request->only('name', 'email', 'username', 'password'));
@@ -50,18 +51,19 @@ class AdminController extends Controller
 
     public function updateUser(Request $request, User $user)
     {
-        abort_if($user->is($request->user()) || $user->archived_at !== null, 403);
+        abort_if(! $request->user()->canManageUser($user) || $user->archived_at !== null, 403);
         if (is_string($request->input('username'))) {
             $request->merge(['username' => strtolower(trim($request->input('username')))]);
         }
         $data = $request->validate([
             'username' => ['sometimes', 'required', 'string', 'min:1', 'max:40', 'regex:/^[a-z0-9_.-]+$/', Rule::unique('users', 'username')->ignore($user)],
             'name' => 'required|string|max:90', 'active' => 'required|boolean',
-            'role' => ['required', Rule::in(array_keys(User::ROLES))],
+            'role' => ['required', Rule::in(array_keys($request->user()->managedRoles()))],
             'password' => 'nullable|string|min:8|max:72',
         ]);
-        DB::transaction(function () use ($user, $data) {
+        DB::transaction(function () use ($request, $user, $data) {
             $current = User::lockForUpdate()->findOrFail($user->id);
+            abort_unless($request->user()->canManageUser($current), 403);
             $changed = $data['role'] !== $current->role;
             $active = Ticket::where('status', '!=', 'closed');
             if (($changed || ! $data['active']) && $active->where(fn ($q) => $q->where('assignee_id', $current->id)->orWhere('user_id', $current->id))->exists()) {
@@ -91,11 +93,11 @@ class AdminController extends Controller
 
     public function deleteUser(Request $request, User $user)
     {
-        abort_if($user->is($request->user()) || $user->archived_at !== null, 403);
+        abort_if(! $request->user()->canManageUser($user) || $user->archived_at !== null, 403);
 
         DB::transaction(function () use ($request, $user) {
             $current = User::lockForUpdate()->findOrFail($user->id);
-            abort_if($current->archived_at !== null, 403);
+            abort_if(! $request->user()->canManageUser($current) || $current->archived_at !== null, 403);
 
             // Pertahankan ID dan riwayat pelapor, tetapi bebaskan email dan username.
             $current->archived_email = $current->email;
@@ -131,7 +133,7 @@ class AdminController extends Controller
 
     public function restoreUser(Request $request, User $user)
     {
-        abort_if($user->archived_at === null, 403);
+        abort_if(! $request->user()->canManageUser($user) || $user->archived_at === null, 403);
         if (is_string($request->input('username'))) {
             $request->merge(['username' => strtolower(trim($request->input('username')))]);
         }
@@ -147,9 +149,10 @@ class AdminController extends Controller
             'username.unique' => 'Username sudah digunakan akun lain. Pilih username berbeda.',
         ]);
 
-        DB::transaction(function () use ($user, $data) {
+        DB::transaction(function () use ($request, $user, $data) {
             $current = User::lockForUpdate()->findOrFail($user->id);
-            abort_if($current->archived_at === null, 403);
+            abort_unless($request->user()->canManageUser($current), 403);
+            abort_if(! $request->user()->canManageUser($current) || $current->archived_at === null, 403);
             // Jangan menimpa atau menggabungkan akun baru yang memakai kredensial lama.
             $current->email = $data['email'];
             $current->username = $data['username'];

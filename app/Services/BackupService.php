@@ -209,12 +209,12 @@ class BackupService
                 || ! password_get_info($user['password'])['algo']) {
                 throw new RuntimeException('Data akun dalam backup tidak valid.');
             }
-            if ($user['role'] === 'admin' && (bool) $user['active'] && $user['archived_at'] === null) {
+            if ($user['role'] === 'owner' && (bool) $user['active'] && $user['archived_at'] === null) {
                 $hasAdmin = true;
             }
         }
         if (! $hasAdmin) {
-            throw new RuntimeException('Backup harus memiliki minimal satu administrator aktif.');
+            throw new RuntimeException('Backup harus memiliki minimal satu Owner aktif. Backup lama tanpa Owner tidak kompatibel dengan versi ini.');
         }
 
         $files = $payload['attachments'];

@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
         DB::transaction(function () use ($online, $passwords) {
             $new = ! User::exists() && ! Ticket::withTrashed()->exists();
             $accounts = [
-                ['admin', 'Raka Pradana', 'admin', null],
+                ['admin', 'Raka Pradana', 'owner', null],
                 ['petugas', 'Dimas Putra', 'petugas', null],
                 ['sari', 'Sari Wijaya', 'petugas', null],
                 ['alya', 'Alya Prameswari', 'mahasiswa', 'Teknik Informatika'],
@@ -51,6 +51,7 @@ class DatabaseSeeder extends Seeder
                 }
                 $users[$key] = $user;
             }
+            User::provisionLecturer();
             foreach (['Jaringan', 'Perangkat', 'Akun', 'Layanan Akademik Digital'] as $name) {
                 $categories[] = Category::firstOrCreate(['name' => $name]);
             }

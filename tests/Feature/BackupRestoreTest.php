@@ -31,7 +31,7 @@ class BackupRestoreTest extends TestCase
     public function test_encrypted_backup_roundtrip_with_attachments_and_archived_accounts(): void
     {
         Storage::fake('local');
-        $admin = User::factory()->create(['role'=>'admin','username'=>'administrator']);
+        $admin = User::factory()->create(['role'=>'owner','username'=>'administrator']);
         $student = User::factory()->create(['name'=>'Pengguna Rahasia','username'=>'pelapor']);
         $archive = User::factory()->create(['name'=>'Akun lama']);
         $category = Category::create(['name'=>'Jaringan']);
@@ -84,7 +84,7 @@ class BackupRestoreTest extends TestCase
     {
         $this->actingAs(User::factory()->create())->post('/admin/sistem/backup',$this->backupData())->assertForbidden();
         $this->post('/admin/sistem/restore',$this->restoreData('bad data'))->assertForbidden();
-        $admin = User::factory()->create(['role'=>'admin']);
+        $admin = User::factory()->create(['role'=>'owner']);
         $this->actingAs($admin)->post('/admin/sistem/backup',array_replace($this->backupData(),['current_password'=>'wrong']))
             ->assertSessionHasErrors('current_password');
         $this->post('/admin/sistem/restore',array_replace($this->restoreData('bad data'),['confirmation'=>'NO']))
@@ -95,7 +95,7 @@ class BackupRestoreTest extends TestCase
     public function test_tampering_is_rejected_and_missing_attachment_fails_closed(): void
     {
         Storage::fake('local');
-        $admin = User::factory()->create(['role'=>'admin']);
+        $admin = User::factory()->create(['role'=>'owner']);
         $res = $this->actingAs($admin)->post('/admin/sistem/backup',$this->backupData())->assertOk();
         $blob = $res->getContent();
         $blob[strlen($blob)-1] = chr(ord($blob[strlen($blob)-1]) ^ 1);
@@ -110,7 +110,7 @@ class BackupRestoreTest extends TestCase
     public function test_invalid_relations_roll_back_database_and_keep_existing_attachment(): void
     {
         Storage::fake('local');
-        $admin = User::factory()->create(['role'=>'admin']);
+        $admin = User::factory()->create(['role'=>'owner']);
         $student = User::factory()->create();
         $path = 'bukti/kept.pdf';
         Storage::disk('local')->put($path, 'original');

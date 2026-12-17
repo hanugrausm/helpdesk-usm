@@ -32,7 +32,7 @@ class SystemSettingsTest extends TestCase
 
     public function test_settings_apply_to_ui_session_and_new_ticket_deadlines(): void
     {
-        $admin = User::factory()->create(['role'=>'admin']);
+        $admin = User::factory()->create(['role'=>'owner']);
         $student = User::factory()->create();
         $input = ['title'=>'Kendala koneksi jaringan','description'=>'Jaringan Wi-Fi tidak tersedia.','priority'=>'high',
             'category_id'=>Category::create(['name'=>'Jaringan'])->id];
@@ -55,7 +55,7 @@ class SystemSettingsTest extends TestCase
 
     public function test_invalid_settings_are_not_saved(): void
     {
-        $this->actingAs(User::factory()->create(['role'=>'admin']))
+        $this->actingAs(User::factory()->create(['role'=>'owner']))
             ->put('/admin/sistem',array_replace($this->data(),['session_lifetime'=>0,'sla_medium'=>1]))
             ->assertSessionHasErrors(['session_lifetime','sla_medium']);
         $this->assertDatabaseCount('system_settings',0);

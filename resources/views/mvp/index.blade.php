@@ -1,7 +1,8 @@
 @extends('layouts.app')
 @section('title','Panel MVP')
 @section('content')
-<div id="mvp" data-endpoint="{{ route('api.tickets.index') }}">
+@if(!empty($demo))<div class="flash info">Mode praktikum: data fiktif dalam sesi ini, tidak mengubah tiket asli. <a href="{{ route('academic.index') }}">Kembali ke portal</a></div>@endif
+<div id="mvp" data-endpoint="{{ $endpoint ?? route('api.tickets.index') }}">
     <div class="heading"><div><h1>Panel MVP</h1><p>Daftar tiket · Backbone.js</p></div><button class="btn reload"><i aria-hidden="true" class="icon-refresh-cw"></i>Muat ulang</button></div>
     <div class="card flush">
         <form class="filters pad">

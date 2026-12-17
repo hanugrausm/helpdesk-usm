@@ -4,11 +4,11 @@ Base URL: URL deployment Helpdesk atau `http://127.0.0.1:8000` saat demo lokal. 
 
 | Method | Endpoint | Role | Respons sukses |
 |---|---|---|---|
-| GET | /api/tickets | Semua akun aktif | 200, data + meta pagination |
+| GET | /api/tickets | Owner, Admin, Petugas, Mahasiswa | 200, data + meta pagination |
 | GET | /api/tickets/{ticket} | Akun aktif yang berhak atas objek | 200, data |
 | POST | /api/tickets | Mahasiswa | 201, data |
 
-Admin melihat semua tiket yang tidak dihapus secara lunak (termasuk yang resolved/closed); Petugas hanya tiket yang ditugaskan; Mahasiswa hanya tiket miliknya. Pemeriksaan daftar berada di `scopeVisibleTo`; detail di TicketPolicy. Parameter `user_id` yang dikirim client tidak menentukan pelapor; server menggunakan sesi. Endpoint update/status tidak disediakan melalui API ini; perubahan dilakukan pada route web dengan validasi dan workflow.
+Owner dan Admin melihat semua tiket yang tidak dihapus secara lunak (termasuk yang resolved/closed); Petugas hanya tiket yang ditugaskan; Mahasiswa hanya tiket miliknya. Pemeriksaan daftar berada di `scopeVisibleTo`; detail di TicketPolicy. Parameter `user_id` yang dikirim client tidak menentukan pelapor; server menggunakan sesi. Endpoint update/status tidak disediakan melalui API ini; perubahan dilakukan pada route web dengan validasi dan workflow.
 
 ## GET /api/tickets
 
@@ -115,3 +115,7 @@ console.log(invalid.status, await invalid.json());
 ```
 
 Pengujian otomatis dapat dijalankan dengan `php artisan test --filter=TicketFeatureTest`. Jangan menguji mutasi pada database produksi untuk tugas; gunakan data fiktif lokal.
+
+## API demo akademik
+
+Owner dan Dosen dapat mengakses GET/POST /akademik/demo/api. Data tersimpan hanya dalam sesi, maksimal 30 tiket latihan. GET menggunakan q, status, priority dan page; POST memvalidasi kategori contoh (1–3), judul, deskripsi, prioritas dan menolak status, assignee_id serta user_id yang dikirim. Dosen tidak dapat mengakses API tiket asli. Reset melalui portal menghapus hanya data demo dalam sesi.

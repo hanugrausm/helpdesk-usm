@@ -12,14 +12,14 @@
     $peak=max(1,$created->max(),$resolved->max());
     $top=max(4,ceil($peak/4)*4);
     $next = match($role) {
-        'admin'=>['Perlu penugasan','unassigned','user-round-plus'],
+        'owner','admin'=>['Perlu penugasan','unassigned','user-round-plus'],
         'petugas'=>['Perlu ditangani','active','play'],
         default=>['Perlu konfirmasi','resolved','message-square-check'],
     };
 @endphp
 <div class="heading">
-    <div><h1>{{ ['admin'=>'Ringkasan layanan','petugas'=>'Ringkasan tugas','mahasiswa'=>'Beranda saya'][$role] }}</h1>
-        <p>{{ now()->translatedFormat('l, j F Y') }} <span class="dot">·</span> {{ $role==='admin'?'Seluruh layanan TI':($role==='petugas'?'Tiket yang ditugaskan kepada Anda':'Tiket yang Anda laporkan') }}</p>
+    <div><h1>{{ ['owner'=>'Ringkasan layanan','admin'=>'Ringkasan layanan','petugas'=>'Ringkasan tugas','mahasiswa'=>'Beranda saya'][$role] }}</h1>
+        <p>{{ now()->translatedFormat('l, j F Y') }} <span class="dot">·</span> {{ auth()->user()->managesTickets()?'Seluruh layanan TI':($role==='petugas'?'Tiket yang ditugaskan kepada Anda':'Tiket yang Anda laporkan') }}</p>
     </div>
     @if($role==='mahasiswa')<a class="btn primary" href="{{ route('tickets.create') }}"><i aria-hidden="true" class="icon-plus"></i>Buat tiket</a>
     @else<a class="btn primary" href="{{ route('tickets.index',$filters) }}"><i aria-hidden="true" class="icon-{{ $next[2] }}"></i>{{ $next[0] }} <b class="count">{{ $queue }}</b></a>@endif

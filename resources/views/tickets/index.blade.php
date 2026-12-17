@@ -2,7 +2,7 @@
 @section('title','Daftar tiket')
 @section('content')
 <div class="heading">
-    <div><h1>{{ ['admin'=>'Semua tiket','mahasiswa'=>'Tiket saya','petugas'=>'Tugas saya'][auth()->user()->role] }}</h1><p>{{ $tickets->total() }} tiket sesuai pilihan</p></div>
+    <div><h1>{{ ['owner'=>'Semua tiket','admin'=>'Semua tiket','mahasiswa'=>'Tiket saya','petugas'=>'Tugas saya'][auth()->user()->role] }}</h1><p>{{ $tickets->total() }} tiket sesuai pilihan</p></div>
     @if(auth()->user()->role==='mahasiswa')<a class="btn primary" href="{{ route('tickets.create') }}"><i aria-hidden="true" class="icon-plus"></i>Buat tiket</a>@endif
 </div>
 <section class="card flush">

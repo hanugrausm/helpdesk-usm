@@ -1,7 +1,8 @@
 @extends('layouts.app')
 @section('title','Panel MVVM')
 @section('content')
-<div id="vue-app" v-cloak data-endpoint="{{ route('api.tickets.index') }}">
+@if(!empty($demo))<div class="flash info">Mode praktikum: data fiktif dalam sesi ini, tidak mengubah tiket asli. <a href="{{ route('academic.index') }}">Kembali ke portal</a></div>@endif
+<div id="vue-app" v-cloak data-endpoint="{{ $endpoint ?? route('api.tickets.index') }}">
     <div class="heading"><div><h1>Panel MVVM</h1><p>Daftar tiket · Vue 3</p></div><button class="btn" v-on:click="load(meta.current_page)" :disabled="busy"><i aria-hidden="true" class="icon-refresh-cw"></i>Muat ulang</button></div>
     <div class="flash info" v-if="message" role="status">@{{ message }}</div>
     <div class="card flush">
@@ -24,7 +25,7 @@
             <button class="btn" v-on:click="load(meta.current_page+1)" :disabled="busy || meta.current_page>=meta.last_page">Berikutnya</button>
         </div></div>
     </div>
-    @if(auth()->user()->role==='mahasiswa')
+    @if(!empty($demo) || auth()->user()->role==='mahasiswa')
     <form class="card stack narrow" v-on:submit.prevent="save">
         <h2>Buat tiket</h2>
         <label>Judul<input v-model="form.title" minlength="5" required maxlength="120"><small>@{{ titleLength }}/120 karakter</small></label>

@@ -16,18 +16,31 @@
     $unread=$me->alerts()->whereNull('read_at')->count();
     $groups=['Layanan'=>[
         ['dashboard','layout-dashboard','Beranda','dashboard|admin.panel|petugas.panel'],
-        ['tickets.index','ticket',$me->role==='admin'?'Semua tiket':($me->role==='petugas'?'Tugas saya':'Tiket saya'),'tickets.*'],
+        ['tickets.index','ticket',$me->managesTickets()?'Semua tiket':($me->role==='petugas'?'Tugas saya':'Tiket saya'),'tickets.*'],
         ['alerts','bell','Notifikasi','alerts'],
         ['guide','book-open','Pusat bantuan','guide'],
     ]];
-    if($me->role==='admin') $groups['Administrasi']=[
+    if($me->managesTickets()) $groups['Administrasi']=[
         ['admin.users','users','Pengguna','admin.users'],
         ['admin.categories','tags','Kategori','admin.categories'],
         ['admin.report','chart-no-axes-combined','Laporan','admin.report'],
+
+    ];
+    if($me->role==='owner') $groups['Sistem']=[
         ['admin.logs','history','Log akses','admin.logs'],
         ['admin.system','settings','Pengaturan sistem','admin.system*'],
     ];
-    $groups['Praktikum']=[['mvp.index','panels-top-left','Panel MVP','mvp.index'],['mvvm.index','layers','Panel MVVM','mvvm.index']];
+    if($me->role!=='admin') $groups['Praktikum']=[['mvp.index','panels-top-left','Panel MVP','mvp.index'],['mvvm.index','layers','Panel MVVM','mvvm.index']];
+    if($me->role==='dosen') $groups=[];
+    if(in_array($me->role,['owner','dosen'],true)) $groups['Akademik']=[
+        ['academic.index','layout-dashboard','Portal akademik','academic.index'],
+        ['academic.document','book-open','Arsitektur & ERD','academic.document', ['page'=>'arsitektur']],
+        ['academic.document','code','Dokumentasi API','academic.document', ['page'=>'api']],
+        ['academic.document','circle-check-big','Hasil pengujian','academic.document', ['page'=>'pengujian']],
+        ['academic.mvc','ticket','Demo MVC','academic.mvc'],
+        ['academic.mvp','panels-top-left','Demo MVP','academic.mvp'],
+        ['academic.mvvm','layers','Demo MVVM','academic.mvvm'],
+    ];
 @endphp
 <button class="veil" aria-label="Tutup navigasi" data-nav></button>
 <aside id="side">
@@ -35,8 +48,9 @@
     <nav aria-label="Menu utama">
         @foreach($groups as $group=>$links)
             <small>{{ $group }}</small>
-            @foreach($links as [$route,$icon,$label,$pattern])
-                <a href="{{ route($route) }}" @if(request()->routeIs(...explode('|',$pattern))) aria-current="page" @endif>
+            @foreach($links as $link)
+                @php [$route,$icon,$label,$pattern]=$link; $params=$link[4]??[]; @endphp
+                <a href="{{ route($route,$params) }}" @if(request()->routeIs(...explode('|',$pattern)) && (!$params || request()->route('page')===($params['page']??null))) aria-current="page" @endif>
                     <i aria-hidden="true" class="icon-{{ $icon }}"></i>{{ $label }}
                     @if($route==='alerts' && $unread)<b class="count">{{ $unread }}</b>@endif
                 </a>
@@ -51,7 +65,7 @@
     <header class="top">
         <button class="square mobile" data-nav aria-controls="side" aria-expanded="false" aria-label="Buka navigasi"><i aria-hidden="true" class="icon-menu"></i></button>
         <div class="crumb"><a href="{{ route('dashboard') }}">{{ config('app.name') }}</a><i aria-hidden="true" class="icon-chevron-right"></i><strong>@yield('title','Beranda')</strong></div>
-        <a href="{{ route('alerts') }}" class="bell" aria-label="Notifikasi, {{ $unread }} belum dibaca"><i aria-hidden="true" class="icon-bell"></i>@if($unread)<span></span>@endif</a>
+        @if($me->role!=='dosen')<a href="{{ route('alerts') }}" class="bell" aria-label="Notifikasi, {{ $unread }} belum dibaca"><i aria-hidden="true" class="icon-bell"></i>@if($unread)<span></span>@endif</a>@endif
         <a href="{{ route('profile') }}" class="account" aria-label="Profil {{ $me->name }}">
             <span class="avatar">{{ mb_strtoupper(mb_substr($me->name,0,1)) }}{{ mb_strtoupper(mb_substr(explode(' ',$me->name)[1] ?? '',0,1)) }}</span>
             <span><b>{{ $me->name }}</b><small>{{ $me->roleName() }}</small></span>

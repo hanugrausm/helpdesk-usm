@@ -56,7 +56,7 @@ class TicketService
     public function record(Ticket $ticket, User $actor, string $label, ?string $message = null): void
     {
         $ticket->events()->create(['user_id' => $actor->id, 'label' => $label, 'message' => $message]);
-        $ids = User::where('role', 'admin')->where('active', true)->pluck('id')
+        $ids = User::whereIn('role', ['owner', 'admin'])->where('active', true)->pluck('id')
             ->push($ticket->user_id, $ticket->assignee_id)->filter()->unique();
         $ids = User::whereIn('id', $ids)->where('active', true)->pluck('id');
         foreach ($ids as $id) {

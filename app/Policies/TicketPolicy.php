@@ -10,7 +10,7 @@ class TicketPolicy
     public function view(User $user, Ticket $ticket): bool
     {
         return match ($user->role) {
-            'admin' => true,
+            'owner', 'admin' => true,
             'mahasiswa' => $ticket->user_id === $user->id,
             'petugas' => $ticket->assignee_id === $user->id,
             default => false,
@@ -34,7 +34,7 @@ class TicketPolicy
 
     public function assign(User $user, Ticket $ticket): bool
     {
-        return $user->role === 'admin' && in_array($ticket->status, Ticket::ACTIVE, true);
+        return $user->managesTickets() && in_array($ticket->status, Ticket::ACTIVE, true);
     }
 
     public function handle(User $user, Ticket $ticket): bool
@@ -47,7 +47,7 @@ class TicketPolicy
     {
         return $ticket->status === 'resolved' && (
             ($user->role === 'mahasiswa' && $this->view($user, $ticket))
-            || ($user->role === 'admin' && $ticket->user->archived_at !== null)
+            || ($user->managesTickets() && $ticket->user->archived_at !== null)
         );
     }
 }

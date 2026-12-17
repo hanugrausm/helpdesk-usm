@@ -2,8 +2,8 @@
   "tested_date_wib": "2026-12-17",
   "environment": "isolated local SQLite, PHP CLI, Chromium Playwright",
   "phpunit": {
-    "passed": 40,
-    "assertions": 421
+    "passed": 45,
+    "assertions": 511
   },
   "presenter": {
     "passed": 5,
@@ -26,5 +26,296 @@
     "M14": "Vue create sukses satu record, form reset, counter judul dan computed high cocok dengan daftar.",
     "M15": "Judul bertag tampil literal di Blade, Backbone, Vue; script tidak dieksekusi.",
     "M16": "Mutasi browser context tanpa token yang sah ditolak HTTP 419; tidak ada insert."
+  },
+  "phpunit_cases": [
+    {
+      "suite": "ExampleTest",
+      "test": "test_that_true_is_true",
+      "assertions": 1,
+      "result": "LULUS"
+    },
+    {
+      "suite": "AcademicRolesTest",
+      "test": "test_existing_hans_is_promoted_without_changing_credentials_and_lecturer_is_provisioned_once",
+      "assertions": 5,
+      "result": "LULUS"
+    },
+    {
+      "suite": "AcademicRolesTest",
+      "test": "test_migration_does_not_promote_unrelated_admin_when_hans_is_missing",
+      "assertions": 3,
+      "result": "LULUS"
+    },
+    {
+      "suite": "AcademicRolesTest",
+      "test": "test_admin_cannot_open_system_or_escalate_privileges",
+      "assertions": 42,
+      "result": "LULUS"
+    },
+    {
+      "suite": "AcademicRolesTest",
+      "test": "test_lecturer_login_and_online_documents_and_session_demo_are_isolated",
+      "assertions": 35,
+      "result": "LULUS"
+    },
+    {
+      "suite": "AcademicRolesTest",
+      "test": "test_student_and_agent_are_denied_academic_portal",
+      "assertions": 4,
+      "result": "LULUS"
+    },
+    {
+      "suite": "BackupRestoreTest",
+      "test": "test_encrypted_backup_roundtrip_with_attachments_and_archived_accounts",
+      "assertions": 30,
+      "result": "LULUS"
+    },
+    {
+      "suite": "BackupRestoreTest",
+      "test": "test_backup_restore_are_admin_only_and_require_reauthentication",
+      "assertions": 7,
+      "result": "LULUS"
+    },
+    {
+      "suite": "BackupRestoreTest",
+      "test": "test_tampering_is_rejected_and_missing_attachment_fails_closed",
+      "assertions": 6,
+      "result": "LULUS"
+    },
+    {
+      "suite": "BackupRestoreTest",
+      "test": "test_invalid_relations_roll_back_database_and_keep_existing_attachment",
+      "assertions": 9,
+      "result": "LULUS"
+    },
+    {
+      "suite": "DeleteUserTest",
+      "test": "test_archive_releases_credentials_and_new_account_cannot_inherit_data",
+      "assertions": 26,
+      "result": "LULUS"
+    },
+    {
+      "suite": "DeleteUserTest",
+      "test": "test_only_admin_can_archive_and_cannot_archive_self",
+      "assertions": 6,
+      "result": "LULUS"
+    },
+    {
+      "suite": "DeleteUserTest",
+      "test": "test_archived_staff_assignment_released_and_admin_can_confirm_for_archived_reporter",
+      "assertions": 12,
+      "result": "LULUS"
+    },
+    {
+      "suite": "ExampleTest",
+      "test": "test_the_application_redirects_root_to_tickets",
+      "assertions": 2,
+      "result": "LULUS"
+    },
+    {
+      "suite": "HelpdeskTest",
+      "test": "test_slide_11_guest_student_staff_and_admin",
+      "assertions": 20,
+      "result": "LULUS"
+    },
+    {
+      "suite": "HelpdeskTest",
+      "test": "test_staff_can_only_see_assigned_tickets_and_cannot_submit",
+      "assertions": 13,
+      "result": "LULUS"
+    },
+    {
+      "suite": "HelpdeskTest",
+      "test": "test_end_to_end_resolution_reopening_and_rating",
+      "assertions": 54,
+      "result": "LULUS"
+    },
+    {
+      "suite": "HelpdeskTest",
+      "test": "test_private_evidence_and_type_validation",
+      "assertions": 9,
+      "result": "LULUS"
+    },
+    {
+      "suite": "HelpdeskTest",
+      "test": "test_search_includes_the_second_page_but_only_in_scope",
+      "assertions": 9,
+      "result": "LULUS"
+    },
+    {
+      "suite": "HelpdeskTest",
+      "test": "test_account_controls_and_category_in_use",
+      "assertions": 12,
+      "result": "LULUS"
+    },
+    {
+      "suite": "HelpdeskTest",
+      "test": "test_login_and_logout",
+      "assertions": 8,
+      "result": "LULUS"
+    },
+    {
+      "suite": "HelpdeskTest",
+      "test": "test_admin_report_export_respects_period",
+      "assertions": 6,
+      "result": "LULUS"
+    },
+    {
+      "suite": "HelpdeskTest",
+      "test": "test_demo_views_and_seed_are_repeatable",
+      "assertions": 18,
+      "result": "LULUS"
+    },
+    {
+      "suite": "RestoreUserTest",
+      "test": "test_admin_can_restore_original_account_and_login_with_new_password",
+      "assertions": 25,
+      "result": "LULUS"
+    },
+    {
+      "suite": "RestoreUserTest",
+      "test": "test_restore_cannot_take_over_reused_email_or_username",
+      "assertions": 11,
+      "result": "LULUS"
+    },
+    {
+      "suite": "RestoreUserTest",
+      "test": "test_restore_only_for_admin_and_archived_user",
+      "assertions": 5,
+      "result": "LULUS"
+    },
+    {
+      "suite": "RestoreUserTest",
+      "test": "test_all_roles_can_login_using_username_or_email",
+      "assertions": 30,
+      "result": "LULUS"
+    },
+    {
+      "suite": "SystemSettingsTest",
+      "test": "test_only_admin_can_read_or_change_settings",
+      "assertions": 7,
+      "result": "LULUS"
+    },
+    {
+      "suite": "SystemSettingsTest",
+      "test": "test_settings_apply_to_ui_session_and_new_ticket_deadlines",
+      "assertions": 17,
+      "result": "LULUS"
+    },
+    {
+      "suite": "SystemSettingsTest",
+      "test": "test_invalid_settings_are_not_saved",
+      "assertions": 4,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_guest_is_redirected_from_web_list",
+      "assertions": 2,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_guest_api_gets_unauthorized_json",
+      "assertions": 1,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_owner_is_set_by_server_even_if_input_is_forged",
+      "assertions": 3,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_short_title_is_rejected_without_insert",
+      "assertions": 3,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_non_owner_cannot_read_update_or_delete",
+      "assertions": 4,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_api_list_does_not_leak_other_users_ticket",
+      "assertions": 4,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_api_create_and_invalid_input",
+      "assertions": 6,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_owner_can_edit_open_ticket_and_withdraw_but_cannot_resolve",
+      "assertions": 10,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_non_existent_category_is_rejected",
+      "assertions": 3,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_non_owner_cannot_view_other_users_ticket_via_api",
+      "assertions": 1,
+      "result": "LULUS"
+    },
+    {
+      "suite": "TicketFeatureTest",
+      "test": "test_api_search_with_no_matching_results_returns_empty_data",
+      "assertions": 3,
+      "result": "LULUS"
+    },
+    {
+      "suite": "UsernameTest",
+      "test": "test_username_from_first_name_is_unique_and_login_accepts_both_identifiers",
+      "assertions": 14,
+      "result": "LULUS"
+    },
+    {
+      "suite": "UsernameTest",
+      "test": "test_admin_and_user_can_manage_username_with_duplicate_protection",
+      "assertions": 13,
+      "result": "LULUS"
+    },
+    {
+      "suite": "UsernameTest",
+      "test": "test_inactive_user_cannot_log_in_with_username",
+      "assertions": 3,
+      "result": "LULUS"
+    },
+    {
+      "suite": "UsernameTest",
+      "test": "test_admin_creation_generates_from_first_name_when_username_is_blank",
+      "assertions": 5,
+      "result": "LULUS"
+    }
+  ],
+  "presenter_cases": [
+    "filter status AND prioritas: tepat satu hasil dan query dikirim ke API",
+    "kombinasi filter tidak cocok: hasil kosong",
+    "kegagalan repository membersihkan data lama dan memberikan pesan error",
+    "pagination mempertahankan filter dan menampilkan metadata server",
+    "respons lama yang terlambat tidak menimpa hasil request terbaru"
+  ],
+  "lecturer_portal_browser": {
+    "passed": [
+      "login redirect",
+      "5 live checks",
+      "results matrix",
+      "MVP filter",
+      "MVVM create",
+      "MVC shared session",
+      "production ticket count unchanged"
+    ],
+    "environment": "Chromium/isolated SQLite"
   }
 }

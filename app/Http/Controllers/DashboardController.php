@@ -12,8 +12,9 @@ class DashboardController extends Controller
     public function home(Request $request)
     {
         return match ($request->user()->role) {
-            'admin' => to_route('admin.panel'),
+            'owner', 'admin' => to_route('admin.panel'),
             'petugas' => to_route('petugas.panel'),
+            'dosen' => to_route('academic.index'),
             'mahasiswa' => $this->index($request),
         };
     }
@@ -34,7 +35,7 @@ class DashboardController extends Controller
             ->where('label', 'Solusi diberikan')->where('created_at', '>=', $start)
             ->selectRaw('DATE(created_at) as day, count(*) as n')->groupBy('day')->pluck('n', 'day');
         $filters = match ($request->user()->role) {
-            'admin' => ['scope' => 'unassigned'],
+            'owner', 'admin' => ['scope' => 'unassigned'],
             'petugas' => ['scope' => 'active'],
             'mahasiswa' => ['status' => 'resolved'],
         };

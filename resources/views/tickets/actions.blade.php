@@ -20,7 +20,7 @@
 @endcan
 @can('confirm',$ticket)
 <section class="card stack">
-    <h2>{{ auth()->user()->role === 'admin' ? 'Konfirmasi penyelesaian (pelapor diarsipkan)' : 'Apakah kendala sudah teratasi?' }}</h2>
+    <h2>{{ auth()->user()->managesTickets() ? 'Konfirmasi penyelesaian (pelapor diarsipkan)' : 'Apakah kendala sudah teratasi?' }}</h2>
     @if($solution=$ticket->events->where('label','Solusi diberikan')->last())<div class="prose flash info">{{ $solution->message }}</div>@endif
     <form class="stack" action="{{ route('tickets.confirm',$ticket) }}" method="post">@csrf
         @if(auth()->user()->role==='mahasiswa')<label>Nilai pelayanan (opsional)<select name="rating"><option value="">Tanpa penilaian</option>@foreach(range(5,1) as $i)<option value="{{ $i }}">{{ $i }} / 5</option>@endforeach</select></label>@endif

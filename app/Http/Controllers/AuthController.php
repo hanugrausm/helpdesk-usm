@@ -37,6 +37,11 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        if ($request->user()->role === 'dosen') {
+            $request->session()->forget('url.intended');
+            return to_route('academic.index');
+        }
+
         return redirect()->intended(route('dashboard'));
     }
 

@@ -65,7 +65,7 @@ class Ticket extends Model
     public function scopeVisibleTo(Builder $query, User $user): Builder
     {
         return match ($user->role) {
-            'admin' => $query,
+            'owner', 'admin' => $query,
             'petugas' => $query->where('assignee_id', $user->id),
             'mahasiswa' => $query->where('user_id', $user->id),
             default => $query->whereRaw('1=0'),

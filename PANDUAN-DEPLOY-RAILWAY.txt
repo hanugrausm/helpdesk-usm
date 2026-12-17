@@ -91,7 +91,8 @@ pertama. Data lama di laptop tidak otomatis dikirim ke hosting.
 Buka URL publik lalu login. Uji akses /admin-panel sebagai mahasiswa
 dan administrator, buat tiket, unggah lampiran, lalu proses hingga selesai.
 Redeploy satu kali (jika kuota mencukupi), cek tiket dan lampiran tetap ada.
-Simpan link dan beri dosen akun mahasiswa; bagikan akun admin hanya privat.
+Simpan link dan beri dosen akun role Dosen setelah diaktifkan oleh Owner.
+Jangan bagikan akun Owner/Admin.
 Jangan gunakan contoh ini untuk data pribadi mahasiswa yang sebenarnya.
 
 6. UPDATE PROJECT

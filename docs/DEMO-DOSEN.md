@@ -56,3 +56,5 @@ Proteksi formulir berasal dari grup web Laravel. Form Blade memakai @csrf dan fo
 ## 5. Penutup singkat
 
 “Pada web Helpdesk USM, routing menentukan controller yang menangani permintaan. Middleware memeriksa sesi dan peran sebelum controller dijalankan. Saat saya membuka alamat admin dengan akun mahasiswa, sistem mengarahkan saya kembali ke beranda. Untuk tiket tertentu, policy juga memastikan bahwa hanya pihak yang berwenang dapat membuka atau mengubahnya.”
+
+**Versi Owner/Dosen:** akun Dosen diarahkan ke /akademik untuk dokumentasi, hasil pengujian dan demo dengan data sesi fiktif. Hak administrator pada bagian pengaturan sistem dan log dialihkan ke Owner; Admin tetap menangani tiket, kategori, pengguna mahasiswa/petugas dan laporan operasional.
