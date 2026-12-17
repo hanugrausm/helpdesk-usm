@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+.railway-secrets*
+vendor
+node_modules
+database/*.sqlite*
+storage/logs/*
+storage/app/private/*
+storage/framework/views/*
+storage/framework/cache/*
+storage/framework/sessions/*
+bootstrap/cache/*.php
+.phpunit.result.cache

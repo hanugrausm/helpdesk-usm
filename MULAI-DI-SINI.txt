@@ -1,0 +1,75 @@
+HELPDESK USM
+Praktikum Pemrograman Framework | Laravel 13 · SQLite · Blade · Backbone.js · Vue 3
+
+MENJALANKAN DI WINDOWS
+
+1. Ekstrak seluruh ZIP ke folder baru yang pendek, misalnya D:\Proyek.
+   Buka folder helpdesk-usm yang berisi file artisan. Hindari menimpa proyek lama.
+2. Pastikan PHP CLI 8.4.1 atau lebih baru tersedia. Di CMD jalankan
+      where php
+      php -v
+      php --ini
+   Versi pengujian adalah PHP 8.4.28. PHP 8.2 dan 8.3 tidak sesuai dengan
+   dependensi pada composer.lock ini. Jika memakai Laragon, buka terminal
+   dengan versi PHP yang sesuai. Folder vendor dan aset web sudah disertakan.
+3. Untuk data baru, klik dua kali JALANKAN-WINDOWS.bat.
+   Untuk memakai database lama, ikuti bagian migrasi di bawah SEBELUM langkah ini.
+4. Buka alamat yang tampil di terminal, biasanya http://127.0.0.1:8000
+   Biarkan terminal terbuka. Tekan Ctrl+C untuk menghentikan web.
+   Pada penggunaan selanjutnya, jalankan file BAT yang sama.
+
+Cara manual melalui CMD atau PowerShell di folder yang berisi artisan
+   php setup-local.php
+   php artisan serve --no-reload
+
+Proses pertama membuat .env lokal, kunci aplikasi acak, database SQLite,
+tabel, akun dan contoh kasus. Database baru berisi 36 tiket dalam enam status.
+Proses berikutnya mempertahankan data. Tidak perlu MySQL atau npm run dev.
+
+AKUN LATIHAN LOKAL
+
+Administrator        admin@example.test
+Petugas TI           petugas@example.test       (Dimas Putra)
+Petugas TI kedua     sari@example.test          (Sari Wijaya)
+Mahasiswa            alya@example.test
+Mahasiswa kedua      bima@example.test
+
+Kata sandi awal untuk seluruh akun latihan baru adalah Latihan-123!
+Gunakan hanya di komputer lokal untuk praktikum. Ganti sandi lewat Profil.
+Jangan memublikasikan akun latihan, .env, database, log, atau bukti tiket.
+Nama akun dan data contoh adalah simulasi, bukan akun resmi kampus.
+
+MEMAKAI DATA PROYEK SEBELUMNYA
+
+1. Hentikan server lama. Simpan cadangan proyek lama dan database asli.
+2. Ekstrak ZIP baru ke folder berbeda. Sebelum membuka file BAT, SALIN
+   database\database.sqlite dari proyek lama ke folder database proyek baru.
+   Jika sudah menjalankan versi baru, gunakan ekstraksi baru agar data percobaan
+   tidak tertimpa. Jangan menyalin .env, cache, session file, atau vendor lama.
+3. Jalankan JALANKAN-WINDOWS.bat. Skrip menjalankan migrasi tambahan dan seeder.
+   Pemilik lama menjadi mahasiswa. Seeder menambahkan akun latihan yang belum
+   ada dan mempertahankan akun, sandi, serta tiket lama. Data contoh 36 tiket
+   hanya muncul pada instalasi kosong. Riwayat lama tidak dibuat secara fiktif.
+   Waktu yang tersimpan pada data lama dipertahankan apa adanya. Web memakai WIB.
+4. Login admin dan periksa jumlah tiket. Untuk arsip awal yang dikirim, terdapat
+   17 tiket berstatus menunggu. Jangan menjalankan migrate:fresh pada data ini.
+
+JIKA ADA KENDALA
+
+- PHP tidak dikenali atau versi salah. Cek where php lalu sesuaikan PATH.
+  Alternatifnya gunakan jalur php.exe yang sesuai untuk kedua perintah manual.
+- Ekstensi belum aktif. Buka file Loaded Configuration File dari php --ini.
+  Aktifkan pdo_sqlite, mbstring, fileinfo dan openssl jika masih diawali tanda
+  titik koma. Cek hasilnya dengan php -m. Periksa juga dom, xml dan xmlwriter.
+- Agar bisa mengunggah bukti 4 MB, atur upload_max_filesize=4M dan
+  post_max_size=8M atau lebih besar di php.ini, lalu mulai ulang server.
+- Port 8000 terpakai. Jalankan php artisan serve --no-reload --port=8001 dan buka
+  http://127.0.0.1:8001
+- Jika seeder terhenti saat instalasi awal, perbaiki kendalanya lalu jalankan
+  php artisan db:seed sekali di folder hasil ekstrak.
+- Jika vendor tidak lengkap setelah ekstraksi, ekstrak ke jalur lebih pendek.
+  Alternatifnya jalankan composer install dengan Composer 2 dan akses internet.
+- Jika sesi berakhir, muat ulang halaman dan masuk kembali.
+
+Panduan demonstrasi dan lokasi kode ada di docs\DEMO-DOSEN.md.
+Perintah pengujian otomatis adalah php artisan test.

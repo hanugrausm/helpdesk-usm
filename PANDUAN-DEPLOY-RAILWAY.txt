@@ -1,0 +1,128 @@
+HELPDESK USM - DEPLOY RAILWAY FREE (Rp0)
+GitHub dahulu, kemudian Railway
+=======================================
+
+PERHATIAN
+Gunakan workspace dengan plan Free. Jangan pilih Hobby/Pro, tambah metode
+pembayaran, atau membeli domain. Kuota Railway dapat berubah; periksa menu
+Plans / Usage sebelum menjalankan. Jika kuota habis, situs dapat berhenti.
+Trial bukan jaminan layanan gratis tanpa batas. Pindah ke Free sebelum
+masa trial habis; cek kembali status volume dan simpan cadangan.
+
+1. EKSTRAK
+Ekstrak ZIP. Buka terminal CMD atau PowerShell di folder helpdesk-usm
+yang berisi artisan, Dockerfile, composer.json dan railway.json.
+Pastikan php -v menampilkan 8.4.1 atau lebih baru, dan git --version berhasil.
+Bila perlu uji localhost dengan JALANKAN-WINDOWS.bat terlebih dahulu.
+
+2. GITHUB
+Buka https://github.com/new dan buat repository helpdesk-usm.
+Pilih Private (rekomendasi), kosongkan opsi README, .gitignore, dan license.
+Jangan mengunggah .env, vendor, database SQLite atau bukti laporan.
+Di terminal folder project, jalankan perintah berikut satu per satu.
+
+git init
+git add .
+git status --short
+git commit -m "Helpdesk USM - Railway Free"
+git branch -M main
+git remote add origin https://github.com/USERNAME/helpdesk-usm.git
+git push -u origin main
+
+Ganti USERNAME dengan username GitHub dan pastikan URL sesuai repository
+yang baru dibuat. Jika Git meminta login, selesaikan lewat browser.
+Jika Git meminta identitas, gunakan git config user.name "Nama Anda"
+dan git config user.email "Email GitHub Anda", lalu ulangi git commit.
+Jika origin sudah ada, cek git remote -v; jangan menimpa repo lain.
+
+Di GitHub, cek bahwa Dockerfile, railway.json dan composer.lock muncul
+di tingkat teratas repo, dan folder public, app serta deploy ikut terunggah.
+Vendor memang diabaikan; Railway menjalankan Composer sendiri.
+Tidak perlu mengunggah file ZIP ke repository dan tidak perlu npm build.
+
+3. GENERATE KONFIGURASI (RAHASIA)
+Di terminal laptop dalam folder project, jalankan:
+
+php deploy/railway/generate-config.php
+
+Salin seluruh hasil (APP_KEY, APP_ENV, APP_DEBUG, APP_LOCALE, PORT,
+HELPDESK_ONLINE_SEED dan lima HELPDESK_*_PASSWORD).
+Simpan secara privat di password manager atau catatan yang aman.
+JANGAN commit, kirim ke grup, atau unggah hasilnya ke GitHub.
+Gunakan satu hasil generator per deployment; APP_KEY harus tetap sama
+saat redeploy. Password online berbeda dari Latihan-123! di localhost.
+
+4. RAILWAY
+Buka https://railway.com/ dan masuk melalui GitHub.
+Periksa workspace: pastikan Free atau trial tanpa pembayaran.
+Buat project kosong (Empty Project), lalu tambahkan service dari GitHub
+repository helpdesk-usm. Berikan akses Railway hanya ke repo ini.
+Pilih branch main. Railway mengenali Dockerfile secara otomatis.
+
+SERVICE harus memiliki satu volume persistent. Di canvas project,
+gunakan menu New / Volume atau klik kanan canvas untuk membuat volume,
+hubungkan volume ke service Helpdesk, isi mount path persis:
+/data
+
+Di service > Variables, buka Raw Editor dan tempel seluruh hasil generator
+langkah 3. PORT=8080 harus ada. Simpan. Variabel tidak perlu dibuat di GitHub.
+Jika deployment awal gagal sebelum volume dan variabel ditambahkan,
+itu wajar: skrip sengaja menolak start tanpa volume/APP_KEY.
+Setelah konfigurasi lengkap, Apply changes / Deploy. Jika perlu, Redeploy.
+Jangan membuat service database terpisah. SQLite sudah ada di satu volume.
+
+Di service Settings > Networking / Public Networking, pilih Generate Domain.
+Gunakan subdomain *.up.railway.app gratis dan target port 8080 bila ditanya.
+Biarkan HTTPS yang disediakan Railway. Jangan klik Custom Domain berbayar.
+Biarkan /up sebagai healthcheck, gunakan satu instance/replica.
+Jangan tambahkan worker, cron, ping uptime, atau service lain.
+Paket Free memiliki pembatasan resource dan dapat sleep saat idle.
+
+5. LOGIN ONLINE
+Email                          Variable password dari langkah 3
+admin@example.test             HELPDESK_ADMIN_PASSWORD
+petugas@example.test           HELPDESK_PETUGAS_PASSWORD
+sari@example.test              HELPDESK_SARI_PASSWORD
+alya@example.test              HELPDESK_ALYA_PASSWORD
+bima@example.test              HELPDESK_BIMA_PASSWORD
+
+Database kosong diisi 36 tiket contoh, 5 akun, dan 4 kategori pada boot
+pertama. Data lama di laptop tidak otomatis dikirim ke hosting.
+Buka URL publik lalu login. Uji akses /admin-panel sebagai mahasiswa
+dan administrator, buat tiket, unggah lampiran, lalu proses hingga selesai.
+Redeploy satu kali (jika kuota mencukupi), cek tiket dan lampiran tetap ada.
+Simpan link dan beri dosen akun mahasiswa; bagikan akun admin hanya privat.
+Jangan gunakan contoh ini untuk data pribadi mahasiswa yang sebenarnya.
+
+6. UPDATE PROJECT
+Di laptop, simpan perubahan lalu jalankan
+git add .
+git commit -m "Update Helpdesk USM"
+git push
+
+Jika autodeploy aktif, Railway membangun versi baru secara otomatis.
+Startup berjalan dengan DB di /data dan menjalankan migrate --force
+serta seed yang tidak mengubah data atau password jika DB sudah berisi akun.
+Jangan jalankan migrate:fresh, membuat service baru untuk update, menghapus
+volume, mengganti APP_KEY, atau mengubah mount /data.
+Simpan backup volume/SQLite beserta folder private sebelum perubahan besar.
+Penggantian HELPDESK_*_PASSWORD setelah boot pertama tidak mereset akun;
+ubah kata sandi dari Profil atau Pengguna oleh admin.
+
+7. TROUBLESHOOTING
+- Build gagal: cek Build Logs; pastikan Dockerfile dan composer.lock di root.
+- Attach volume error atau service crash: cek mount /data, APP_KEY,
+  lima password unik >=20 karakter, dan Deploy Logs.
+- Tidak bisa login dengan Latihan-123!: sandi online berasal dari generator.
+- 419 / halaman bermasalah: akses domain HTTPS yang dibuat Railway,
+  refresh halaman dan login kembali; periksa APP_KEY tidak berubah.
+- Web tidak bangun atau kuota habis: cek Usage. Tunggu periode berikutnya.
+  Tetap di Free; jangan upgrade hanya untuk demo.
+- Link belum muncul: Generate Domain, port 8080, periksa Deploy Logs.
+- File BAT hanya untuk localhost. Railway memakai Dockerfile dan start.sh.
+
+DOKUMENTASI
+https://docs.railway.com/pricing/free-plan
+https://docs.railway.com/volumes
+https://docs.railway.com/builds/dockerfiles
+https://docs.railway.com/networking/public-networking
