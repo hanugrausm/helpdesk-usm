@@ -28,4 +28,8 @@ chmod 600 /data/database.sqlite
 runuser -u www-data -- php artisan config:clear
 runuser -u www-data -- php artisan migrate --force --no-interaction
 runuser -u www-data -- php artisan db:seed --force --no-interaction
+a2dismod -f mpm_event mpm_worker
+a2enmod mpm_prefork
+apache2ctl configtest
+
 exec apache2-foreground
