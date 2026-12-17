@@ -1,1 +1,1 @@
-<a class="brand" href="{{ url('/') }}"><span><i aria-hidden="true" class="icon-headset"></i></span><b>Helpdesk <em>USM</em></b></a>
+<a class="brand" href="{{ url('/') }}"><span><i aria-hidden="true" class="icon-headset"></i></span><b>@if(config('app.name') === 'Helpdesk USM')Helpdesk <em>USM</em>@else{{ config('app.name') }}@endif</b></a>

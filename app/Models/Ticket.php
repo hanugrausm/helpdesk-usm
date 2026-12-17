@@ -21,6 +21,11 @@ class Ticket extends Model
 
     public const HOURS = ['low' => 72, 'medium' => 24, 'high' => 8];
 
+    public static function slaHours(string $priority): int
+    {
+        return (int) config('helpdesk.sla.'.$priority, self::HOURS[$priority]);
+    }
+
     public const ACTIVE = ['open', 'assigned', 'in_progress', 'reopened'];
 
     protected $fillable = ['category_id', 'title', 'description', 'priority', 'location', 'status', 'attachment', 'due_at'];

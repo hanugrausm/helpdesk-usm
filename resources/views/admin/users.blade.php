@@ -13,7 +13,7 @@
             <summary>{{ $user->name }} · {{ $user->roleName() }} · Diarsipkan
                 <small>Username: {{ $user->archived_username }} · {{ $user->archived_email }} · {{ $user->archived_at->format('d/m/Y H:i') }}</small>
             </summary>
-            <form class="filters" method="post" action="{{ route('admin.users.restore', $user) }}" data-confirm="Pulihkan akun ini dan aktifkan akses login kembali?">
+            <form class="filters" method="post" action="{{ route('admin.users.restore', $user) }}" data-confirm="Pulihkan akun ini dan aktifkan akses login kembali?" data-confirm-title="Pulihkan pengguna" data-confirm-label="Ya, pulihkan akun" data-confirm-tone="primary">
                 @csrf @method('PATCH')
                 <input type="hidden" name="restore_user_id" value="{{ $user->id }}">
                 <label>Email<input name="email" type="email" maxlength="180" value="{{ (string) old('restore_user_id') === (string) $user->id ? old('email') : $user->archived_email }}" required></label>
@@ -51,7 +51,7 @@
                     <label>Sandi baru (opsional)<input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password"></label>
                     <button class="btn primary">Simpan</button>
                 </form>
-                <form method="post" action="{{ route('admin.users.delete',$user) }}" data-confirm="Arsipkan akun {{ $user->email }}? Akun tidak lagi dapat masuk. Email dan username dapat digunakan untuk akun baru. Riwayat tiket tetap ada. Penugasan petugas yang masih berjalan dilepas.">
+                <form method="post" action="{{ route('admin.users.delete',$user) }}" data-confirm="Arsipkan akun {{ $user->email }}? Akun tidak lagi dapat masuk. Email dan username dapat digunakan untuk akun baru. Riwayat tiket tetap ada. Penugasan petugas yang masih berjalan dilepas." data-confirm-title="Arsipkan pengguna" data-confirm-label="Ya, arsipkan akun">
                     @csrf @method('DELETE')
                     <button class="btn danger-text">Arsipkan pengguna</button>
                     <small>Akun disembunyikan dari daftar; email dan username dapat digunakan lagi.</small>

@@ -28,7 +28,9 @@ class TicketService
                     Gate::authorize('update', $ticket);
                 }
                 $ticket->fill(Arr::only($data, ['title', 'description', 'category_id', 'location', 'priority']));
-                $ticket->due_at = ($ticket->created_at ?? now())->copy()->addHours(Ticket::HOURS[$ticket->priority]);
+                if (! $current || $ticket->isDirty('priority') || ! $ticket->due_at) {
+                    $ticket->due_at = ($ticket->created_at ?? now())->copy()->addHours(Ticket::slaHours($ticket->priority));
+                }
                 if ($path) {
                     $oldPath = $ticket->attachment;
                     $ticket->attachment = $path;

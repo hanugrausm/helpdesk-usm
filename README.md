@@ -34,3 +34,11 @@ Paket ditujukan untuk praktikum lokal. Target waktu, nama petugas dan data simul
 ## Deploy Railway Free
 
 Ikuti [PANDUAN-DEPLOY-RAILWAY.txt](PANDUAN-DEPLOY-RAILWAY.txt). Dockerfile menggunakan PHP 8.4 dan Apache dengan document root public/. Volume /data diperlukan untuk SQLite, sesi, cache database, dan lampiran privat. Jangan commit output generator konfigurasi.
+
+## Pengaturan sistem dan backup
+
+Administrator dapat membuka **Pengaturan sistem** untuk mengubah nama website, pengumuman, durasi sesi, opsi cookie sesi setelah browser ditutup, dan SLA. Nilai session dari environment dipakai sebelum konfigurasi pertama disimpan; sesudahnya nilai database mempunyai prioritas. Sesi browser dapat dipertahankan oleh fitur pemulihan sesi browser. SLA baru berlaku untuk tiket baru, perubahan prioritas atau tiket yang dibuka kembali, bukan perubahan massal atas tenggat yang sudah tersimpan.
+
+Backup .hdb merupakan paket data aplikasi SQLite, bukan dump SQL mentah. Paket memuat akun (termasuk hash kata sandi dan arsip), kategori, tiket, peristiwa tiket, notifikasi, log akses, pengaturan dan lampiran privat yang direferensikan tiket. Sesi, token, antrean, cache, file .env, dan APP_KEY tidak dicadangkan. File dienkripsi dengan passphrase cadangan yang berbeda dari password Admin, melalui AES-256-GCM dan derivasi PBKDF2. Simpan file serta passphrase secara terpisah; tidak ada pemulihan passphrase.
+
+Batas paket 12 MiB dan 20.000 baris, tanpa pemotongan data, untuk menghindari penggunaan memori berlebih. Backup gagal jika lampiran yang direferensikan hilang. Restore memerlukan password akun Admin, passphrase file, versi skema yang sama, dan konfirmasi eksplisit. Unduh backup terkini dahulu: restore mengganti data aplikasi saat ini dengan data dari file, mengakhiri seluruh sesi dan menggunakan kredensial akun dari backup. Lampiran dipersiapkan pada jalur baru sebelum transaksi database; relasi yang tidak valid membatalkan transaksi dan mempertahankan lampiran lama. Mekanisme penguncian file ditujukan bagi satu service SQLite dengan volume yang sama, seperti deployment Railway saat ini. Jangan menjalankan migrasi/skrip CLI bersamaan dengan backup atau restore. Untuk paket besar atau pemulihan infrastruktur gunakan cadangan volume di luar aplikasi.

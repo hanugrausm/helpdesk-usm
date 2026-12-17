@@ -80,7 +80,7 @@ class WorkflowController extends Controller
                 return [$request->user()->role === 'admin' ? 'Tiket ditutup oleh Admin (pelapor diarsipkan)' : 'Tiket ditutup', $current->rating ? "Penilaian layanan {$current->rating}/5" : null];
             }
             $current->status = 'reopened';
-            $current->due_at = now()->addHours(Ticket::HOURS[$current->priority]);
+            $current->due_at = now()->addHours(Ticket::slaHours($current->priority));
             $current->resolved_at = null;
 
             return ['Tiket dibuka kembali', $data['reason']];

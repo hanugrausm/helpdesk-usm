@@ -10,7 +10,7 @@
                 <form class="row grow" method="post" action="{{ route('admin.categories.update',$category) }}">@csrf @method('PUT')
                 <input aria-label="Ubah nama kategori" required name="name" value="{{ $category->name }}" minlength="3" maxlength="70"><button class="btn">Simpan</button></form>
                 @if(!$category->tickets_count && $categories->count()>1)
-                <form method="post" action="{{ route('admin.categories.delete',$category) }}" data-confirm="Hapus kategori ini?">@csrf @method('DELETE')<button class="btn danger-text">Hapus</button></form>
+                <form method="post" action="{{ route('admin.categories.delete',$category) }}" data-confirm="Hapus kategori ini dari daftar? Kategori yang memiliki riwayat tiket tidak dapat dihapus." data-confirm-title="Hapus kategori" data-confirm-label="Ya, hapus kategori">@csrf @method('DELETE')<button class="btn danger-text">Hapus</button></form>
                 @endif
             </div>
         </details>

@@ -17,7 +17,7 @@
     </form>
     <section class="card stack"><h2>Target waktu penanganan</h2>
         @foreach(['high'=>'Layanan utama terhenti','medium'=>'Sebagian fungsi terganggu','low'=>'Kendala ringan'] as $val=>$desc)
-        <div><div class="spread"><span class="prio {{ $val }}">{{ \App\Models\Ticket::PRIORITIES[$val] }}</span><b>{{ \App\Models\Ticket::HOURS[$val] }} jam</b></div><small>{{ $desc }}</small></div>
+        <div><div class="spread"><span class="prio {{ $val }}">{{ \App\Models\Ticket::PRIORITIES[$val] }}</span><b>{{ \App\Models\Ticket::slaHours($val) }} jam</b></div><small>{{ $desc }}</small></div>
         @endforeach
         <p>Target dihitung sejak tiket dibuat, termasuk akhir pekan. Jika dibuka kembali, target baru dihitung sejak waktu pembukaan ulang.</p>
     </section>

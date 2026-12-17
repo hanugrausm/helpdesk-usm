@@ -9,7 +9,7 @@
 'Proyektor tidak menampilkan gambar'=>'Pastikan sumber masukan sesuai dengan kabel yang digunakan. Di Windows, tekan Windows + P dan pilih Duplikat. Jika layar masih kosong, sertakan nomor ruang dalam laporan.',
 'Akun kampus tidak dapat diakses'=>'Periksa penulisan alamat email dan tombol Caps Lock. Gunakan menu pemulihan akun resmi. Jangan kirim kata sandi atau kode verifikasi dalam tiket.',
 'KRS gagal tersimpan'=>'Periksa periode pengisian dan pesan validasi yang muncul. Catat kode mata kuliah dan waktu kejadian. Tutupi informasi pribadi sebelum melampirkan tangkapan layar.',
-'Kapan tiket selesai?'=>'Prioritas tinggi memiliki target 8 jam, sedang 24 jam, dan rendah 72 jam. Target berjalan selama 24 jam sehari. Lihat tenggat pada detail tiket.',
+'Kapan tiket selesai?'=>'Target saat ini: prioritas tinggi '.\App\Models\Ticket::slaHours('high').' jam, sedang '.\App\Models\Ticket::slaHours('medium').' jam, rendah '.\App\Models\Ticket::slaHours('low').' jam. Lihat tenggat yang tersimpan di detail tiket.',
 'Solusi belum berhasil'=>'Buka detail tiket dengan status Menunggu konfirmasi. Pilih Masih bermasalah, tulis alasan, lalu pilih Buka kembali. Tiket akan kembali ke antrean penanganan.',
 ] as $question=>$answer)
     <details><summary>{{ $question }}</summary><p>{{ $answer }}</p></details>

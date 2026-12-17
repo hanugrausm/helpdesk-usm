@@ -14,6 +14,9 @@ class LogAccess
         $user = $request->user();
         $response = $next($request);
         $user ??= $request->user();
+        if ($request->attributes->get('restored_backup')) {
+            $user = null; // Previous actor's ID may refer to a different restored account.
+        }
         // Hanya metadata rute, tanpa password, isi tiket, token, atau data formulir.
         $ids = collect($request->route()->parameters())->map(
             fn ($value, $name) => $name.'='.(is_object($value) ? $value->getKey() : (int) $value)

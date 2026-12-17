@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title','Beranda') · Helpdesk USM</title>
+    <title>@yield('title','Beranda') · {{ config('app.name') }}</title>
     <link rel="stylesheet" href="{{ asset('fonts/icons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -25,6 +25,7 @@
         ['admin.categories','tags','Kategori','admin.categories'],
         ['admin.report','chart-no-axes-combined','Laporan','admin.report'],
         ['admin.logs','history','Log akses','admin.logs'],
+        ['admin.system','settings','Pengaturan sistem','admin.system*'],
     ];
     $groups['Praktikum']=[['mvp.index','panels-top-left','Panel MVP','mvp.index'],['mvvm.index','layers','Panel MVVM','mvvm.index']];
 @endphp
@@ -49,7 +50,7 @@
 <div class="workspace">
     <header class="top">
         <button class="square mobile" data-nav aria-controls="side" aria-expanded="false" aria-label="Buka navigasi"><i aria-hidden="true" class="icon-menu"></i></button>
-        <div class="crumb"><a href="{{ route('dashboard') }}">Helpdesk USM</a><i aria-hidden="true" class="icon-chevron-right"></i><strong>@yield('title','Beranda')</strong></div>
+        <div class="crumb"><a href="{{ route('dashboard') }}">{{ config('app.name') }}</a><i aria-hidden="true" class="icon-chevron-right"></i><strong>@yield('title','Beranda')</strong></div>
         <a href="{{ route('alerts') }}" class="bell" aria-label="Notifikasi, {{ $unread }} belum dibaca"><i aria-hidden="true" class="icon-bell"></i>@if($unread)<span></span>@endif</a>
         <a href="{{ route('profile') }}" class="account" aria-label="Profil {{ $me->name }}">
             <span class="avatar">{{ mb_strtoupper(mb_substr($me->name,0,1)) }}{{ mb_strtoupper(mb_substr(explode(' ',$me->name)[1] ?? '',0,1)) }}</span>
@@ -58,6 +59,7 @@
         </a>
     </header>
     <main>
+        @if(config('helpdesk.announcement'))<div class="flash info"><i class="icon-info" aria-hidden="true"></i> {{ config('helpdesk.announcement') }}</div>@endif
         @include('partials.flash')
         @yield('content')
     </main>
@@ -65,5 +67,6 @@
 @else
     @yield('content')
 @endauth
+@include('partials.confirm-dialog')
 </body>
 </html>

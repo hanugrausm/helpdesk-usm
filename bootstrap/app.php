@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\AccountActive;
+use App\Http\Middleware\ApplySystemSettings;
+use App\Http\Middleware\BackupLock;
 use App\Http\Middleware\CekRole;
 use App\Http\Middleware\LogAccess;
 use Illuminate\Foundation\Application;
@@ -19,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         if (getenv('RAILWAY_PROJECT_ID')) {
             $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO);
         }
+        $middleware->prepend([BackupLock::class, ApplySystemSettings::class]);
         $middleware->alias([
             'cek.role' => CekRole::class,
             'aktif' => AccountActive::class,

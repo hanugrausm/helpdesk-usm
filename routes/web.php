@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\SystemController;
 use App\Http\Controllers\TicketApiController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\WorkflowController;
@@ -51,6 +52,10 @@ Route::middleware(['auth', 'log.akses', 'aktif'])->group(function () {
         Route::get('/laporan', [AdminController::class, 'report'])->name('report');
         Route::get('/laporan/csv', [AdminController::class, 'csv'])->name('csv');
         Route::get('/log', [AdminController::class, 'logs'])->name('logs');
+        Route::get('/sistem', [SystemController::class, 'index'])->name('system');
+        Route::put('/sistem', [SystemController::class, 'update'])->name('system.update');
+        Route::post('/sistem/backup', [SystemController::class, 'backup'])->middleware('throttle:3,1')->name('system.backup');
+        Route::post('/sistem/restore', [SystemController::class, 'restore'])->middleware('throttle:3,1')->name('system.restore');
     });
 
     Route::view('/mvp', 'mvp.index')->name('mvp.index');

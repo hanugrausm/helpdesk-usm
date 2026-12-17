@@ -27,3 +27,5 @@ Thumbs.db
 /database/*.sqlite*
 /.env.*
 !/.env.example
+
+.helpdesk-backup.lock

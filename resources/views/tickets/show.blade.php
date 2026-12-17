@@ -12,7 +12,7 @@
             @if($ticket->attachment)<a class="text-link" href="{{ route('tickets.attachment',$ticket) }}"><i aria-hidden="true" class="icon-paperclip"></i>Unduh lampiran</a>@endif
             @can('update',$ticket)
             <div class="row"><a class="btn" href="{{ route('tickets.edit',$ticket) }}"><i aria-hidden="true" class="icon-pencil"></i>Ubah</a>
-                <form method="post" action="{{ route('tickets.destroy',$ticket) }}" data-confirm="Tarik laporan ini dari antrean?">@csrf @method('DELETE')<button class="btn danger-text">Tarik laporan</button></form>
+                <form method="post" action="{{ route('tickets.destroy',$ticket) }}" data-confirm="Tarik laporan ini dari antrean? Laporan tidak lagi muncul di daftar tiket aktif." data-confirm-title="Tarik laporan" data-confirm-label="Ya, tarik laporan">@csrf @method('DELETE')<button class="btn danger-text">Tarik laporan</button></form>
             </div>
             @endcan
         </section>

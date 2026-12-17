@@ -18,7 +18,7 @@
     <section class="login-form">
         <div>
             <div class="compact-brand">@include('partials.brand')</div>
-            <h1>Selamat datang</h1><p>Masuk menggunakan username atau email akun Helpdesk USM.</p>
+            <h1>Selamat datang</h1><p>Masuk menggunakan username atau email akun {{ config('app.name') }}.</p>
             @include('partials.flash')
             <form method="post" action="{{ route('login.store') }}" class="stack">
                 @csrf
