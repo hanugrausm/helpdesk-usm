@@ -21,7 +21,7 @@
             <h2>Riwayat & diskusi</h2>
             <ol class="timeline">
             @forelse($ticket->events as $event)
-                <li><b>{{ $event->label }}</b><small>{{ $event->user->name }} · {{ $event->created_at->translatedFormat('j M Y, H.i') }} WIB</small>
+                <li><b>{{ $event->label }}</b><small>{{ $event->user->displayName() }} · {{ $event->created_at->translatedFormat('j M Y, H.i') }} WIB</small>
                     @if($event->message)<div class="prose">{{ $event->message }}</div>@endif
                 </li>
             @empty<li>Belum ada riwayat untuk tiket ini.</li>@endforelse
@@ -37,8 +37,8 @@
     <aside class="card stack"><h2>Detail tiket</h2>
         <dl>
             <dt>Nomor</dt><dd>{{ $ticket->number() }}</dd>
-            <dt>Pelapor</dt><dd>{{ $ticket->user->name }}</dd>
-            <dt>Petugas</dt><dd>{{ $ticket->assignee?->name ?? 'Belum ditugaskan' }}</dd>
+            <dt>Pelapor</dt><dd>{{ $ticket->user->displayName() }}</dd>
+            <dt>Petugas</dt><dd>{{ $ticket->assignee?->displayName() ?? 'Belum ditugaskan' }}</dd>
             <dt>Kategori</dt><dd>{{ $ticket->category->name }}</dd>
             <dt>Lokasi</dt><dd>{{ $ticket->location ?: 'Tidak dicantumkan' }}</dd>
             <dt>Prioritas</dt><dd><span class="prio {{ $ticket->priority }}">{{ \App\Models\Ticket::PRIORITIES[$ticket->priority] }}</span></dd>

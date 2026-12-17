@@ -45,6 +45,9 @@ class TicketPolicy
 
     public function confirm(User $user, Ticket $ticket): bool
     {
-        return $user->role === 'mahasiswa' && $this->view($user, $ticket) && $ticket->status === 'resolved';
+        return $ticket->status === 'resolved' && (
+            ($user->role === 'mahasiswa' && $this->view($user, $ticket))
+            || ($user->role === 'admin' && $ticket->user->archived_at !== null)
+        );
     }
 }

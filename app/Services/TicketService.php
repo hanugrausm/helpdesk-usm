@@ -56,6 +56,7 @@ class TicketService
         $ticket->events()->create(['user_id' => $actor->id, 'label' => $label, 'message' => $message]);
         $ids = User::where('role', 'admin')->where('active', true)->pluck('id')
             ->push($ticket->user_id, $ticket->assignee_id)->filter()->unique();
+        $ids = User::whereIn('id', $ids)->where('active', true)->pluck('id');
         foreach ($ids as $id) {
             if ($id !== $actor->id) {
                 Alert::create(['user_id' => $id, 'ticket_id' => $ticket->id, 'message' => $ticket->number().' · '.$label]);

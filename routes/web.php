@@ -29,8 +29,8 @@ Route::middleware(['auth', 'log.akses', 'aktif'])->group(function () {
 
     Route::middleware('cek.role:mahasiswa')->group(function () {
         Route::resource('tickets', TicketController::class)->except(['index', 'show']);
-        Route::post('/tickets/{ticket}/konfirmasi', [WorkflowController::class, 'confirm'])->name('tickets.confirm');
     });
+    Route::post('/tickets/{ticket}/konfirmasi', [WorkflowController::class, 'confirm'])->name('tickets.confirm');
     Route::resource('tickets', TicketController::class)->only(['index', 'show']);
     Route::post('/tickets/{ticket}/komentar', [WorkflowController::class, 'comment'])->name('tickets.comment');
     Route::get('/tickets/{ticket}/lampiran', [TicketController::class, 'attachment'])->name('tickets.attachment');
@@ -42,6 +42,7 @@ Route::middleware(['auth', 'log.akses', 'aktif'])->group(function () {
         Route::get('/pengguna', [AdminController::class, 'users'])->name('users');
         Route::post('/pengguna', [AdminController::class, 'storeUser'])->name('users.store');
         Route::put('/pengguna/{user}', [AdminController::class, 'updateUser'])->name('users.update');
+        Route::delete('/pengguna/{user}', [AdminController::class, 'deleteUser'])->name('users.delete');
         Route::get('/kategori', [AdminController::class, 'categories'])->name('categories');
         Route::post('/kategori', [AdminController::class, 'storeCategory'])->name('categories.store');
         Route::put('/kategori/{category}', [AdminController::class, 'updateCategory'])->name('categories.update');

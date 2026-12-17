@@ -7,6 +7,7 @@ use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -15,7 +16,9 @@ class AdminController extends Controller
     public function users(Request $request)
     {
         $q = $request->validate(['q' => 'nullable|string|max:120'])['q'] ?? '';
-        $users = User::when($q !== '', fn ($b) => $b->where('name', 'like', "%$q%")->orWhere('email', 'like', "%$q%"))
+        $users = User::whereNull('archived_at')->when($q !== '', fn ($b) => $b->where(
+            fn ($search) => $search->where('name', 'like', "%$q%")->orWhere('email', 'like', "%$q%")->orWhere('username', 'like', "%$q%")
+        ))
             ->orderBy('name')->paginate(12)->withQueryString();
 
         return view('admin.users', compact('users', 'q'));
@@ -23,12 +26,16 @@ class AdminController extends Controller
 
     public function storeUser(Request $request)
     {
+        if (is_string($request->input('username'))) {
+            $request->merge(['username' => strtolower(trim($request->input('username')))]);
+        }
         $data = $request->validate([
+            'username' => ['nullable', 'string', 'min:3', 'max:40', 'regex:/^[a-z0-9_.-]+$/', 'unique:users,username'],
             'name' => 'required|string|max:90', 'email' => 'required|email|max:180|unique:users,email',
             'role' => ['required', Rule::in(array_keys(User::ROLES))], 'password' => 'required|string|min:8|max:72',
         ]);
         $user = new User;
-        $user->fill($request->only('name', 'email', 'password'));
+        $user->fill($request->only('name', 'email', 'username', 'password'));
         $user->role = $data['role'];
         $user->save();
 
@@ -37,8 +44,12 @@ class AdminController extends Controller
 
     public function updateUser(Request $request, User $user)
     {
-        abort_if($user->is($request->user()), 403);
+        abort_if($user->is($request->user()) || $user->archived_at !== null, 403);
+        if (is_string($request->input('username'))) {
+            $request->merge(['username' => strtolower(trim($request->input('username')))]);
+        }
         $data = $request->validate([
+            'username' => ['sometimes', 'required', 'string', 'min:3', 'max:40', 'regex:/^[a-z0-9_.-]+$/', Rule::unique('users', 'username')->ignore($user)],
             'name' => 'required|string|max:90', 'active' => 'required|boolean',
             'role' => ['required', Rule::in(array_keys(User::ROLES))],
             'password' => 'nullable|string|min:8|max:72',
@@ -57,6 +68,7 @@ class AdminController extends Controller
                 $current->alerts()->delete();
             }
             $current->name = $data['name'];
+            $current->username = $data['username'] ?? $current->username;
             $current->active = $data['active'];
             $current->role = $data['role'];
             if (! empty($data['password'])) {
@@ -69,6 +81,46 @@ class AdminController extends Controller
         });
 
         return back()->with('success', 'Data pengguna disimpan.');
+    }
+
+    public function deleteUser(Request $request, User $user)
+    {
+        abort_if($user->is($request->user()) || $user->archived_at !== null, 403);
+
+        DB::transaction(function () use ($request, $user) {
+            $current = User::lockForUpdate()->findOrFail($user->id);
+            abort_if($current->archived_at !== null, 403);
+
+            // Pertahankan ID dan riwayat pelapor, tetapi bebaskan email dan username.
+            $current->archived_email = $current->email;
+            $current->archived_username = $current->username;
+            $oldEmail = $current->email;
+            do {
+                $alias = 'arsip-'.strtolower(Str::random(30));
+                $aliasEmail = $alias.'@example.invalid';
+            } while (User::where('username', $alias)->orWhere('email', $aliasEmail)->exists());
+            $current->email = $aliasEmail;
+            $current->username = $alias;
+            $current->password = Str::random(64);
+            $current->remember_token = null;
+            $current->email_verified_at = null;
+            $current->active = false;
+            $current->archived_at = now();
+            $current->save();
+
+            // Petugas yang diarsipkan tidak dapat melanjutkan penanganan.
+            $assigned = Ticket::where('assignee_id', $current->id)->whereIn('status', Ticket::ACTIVE);
+            foreach ($assigned->get() as $ticket) {
+                $ticket->events()->create(['user_id' => $request->user()->id, 'label' => 'Penugasan dilepas karena akun petugas diarsipkan']);
+            }
+            $assigned->update(['assignee_id' => null, 'status' => 'open']);
+
+            DB::table('sessions')->where('user_id', $current->id)->delete();
+            DB::table('password_reset_tokens')->where('email', $oldEmail)->delete();
+            $current->alerts()->delete();
+        });
+
+        return to_route('admin.users')->with('success', 'Pengguna berhasil diarsipkan. Email dan username dapat digunakan kembali.');
     }
 
     public function categories()
@@ -134,7 +186,7 @@ class AdminController extends Controller
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, ['Nomor', 'Dibuat (WIB)', 'Judul', 'Kategori', 'Pelapor', 'Petugas', 'Prioritas', 'Status', 'Tenggat', 'Solusi diberikan', 'Nilai'], ';', '"', '');
             foreach ($query->lazy(100) as $t) {
-                $fields = [$t->number(), $t->created_at, $t->title, $t->category->name, $t->user->name, $t->assignee?->name,
+                $fields = [$t->number(), $t->created_at, $t->title, $t->category->name, $t->user->displayName(), $t->assignee?->displayName(),
                     Ticket::PRIORITIES[$t->priority], Ticket::STATES[$t->status], $t->due_at, $t->resolved_at, $t->rating];
                 $safe = array_map(fn ($v) => preg_match('/^\s*[=+@-]/u', (string) $v) ? "'".$v : (string) $v, $fields);
                 fputcsv($out, $safe, ';', '"', '');

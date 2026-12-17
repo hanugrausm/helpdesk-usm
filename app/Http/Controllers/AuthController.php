@@ -17,14 +17,21 @@ class AuthController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $request->merge(['login' => $request->input('login', $request->input('email', $request->input('username')))]);
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'login' => ['required', 'string', 'max:180'],
             'password' => ['required', 'string'],
         ]);
 
-        if (! Auth::attempt($credentials + ['active' => true])) {
+        $identifier = trim($credentials['login']);
+        $field = str_contains($identifier, '@') ? 'email' : 'username';
+        if ($field === 'username') {
+            $identifier = strtolower($identifier);
+        }
+
+        if (! Auth::attempt([$field => $identifier, 'password' => $credentials['password'], 'active' => true, 'archived_at' => null])) {
             throw ValidationException::withMessages([
-                'email' => 'Email atau password tidak sesuai.',
+                'login' => 'Username, email, atau kata sandi tidak sesuai.',
             ]);
         }
 

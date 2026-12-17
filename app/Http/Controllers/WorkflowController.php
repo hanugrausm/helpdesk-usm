@@ -75,9 +75,9 @@ class WorkflowController extends Controller
             ]);
             if ($data['action'] === 'close') {
                 $current->status = 'closed';
-                $current->rating = $data['rating'] ?? null;
+                $current->rating = $request->user()->role === 'admin' ? null : ($data['rating'] ?? null);
 
-                return ['Tiket ditutup', $current->rating ? "Penilaian layanan {$current->rating}/5" : null];
+                return [$request->user()->role === 'admin' ? 'Tiket ditutup oleh Admin (pelapor diarsipkan)' : 'Tiket ditutup', $current->rating ? "Penilaian layanan {$current->rating}/5" : null];
             }
             $current->status = 'reopened';
             $current->due_at = now()->addHours(Ticket::HOURS[$current->priority]);

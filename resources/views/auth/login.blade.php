@@ -22,7 +22,7 @@
             @include('partials.flash')
             <form method="post" action="{{ route('login.store') }}" class="stack">
                 @csrf
-                <label>Email<div class="input-icon"><i aria-hidden="true" class="icon-mail"></i><input type="email" name="email" value="{{ old('email') }}" placeholder="Alamat email" autocomplete="username" required autofocus></div></label>
+                <label>Username atau email<div class="input-icon"><i aria-hidden="true" class="icon-mail"></i><input type="text" name="login" value="{{ old('login') }}" placeholder="Username atau alamat email" maxlength="180" autocomplete="username" required autofocus></div></label>
                 <label>Kata sandi<div class="input-icon"><i aria-hidden="true" class="icon-lock-keyhole"></i><input id="pass" type="password" name="password" autocomplete="current-password" placeholder="Kata sandi Anda" required><button type="button" id="reveal" aria-label="Tampilkan kata sandi"><i aria-hidden="true" class="icon-eye"></i></button></div></label>
                 <button class="btn primary">Masuk <i aria-hidden="true" class="icon-arrow-right"></i></button>
             </form>

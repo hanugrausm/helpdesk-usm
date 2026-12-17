@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class DashboardController extends Controller
 {
@@ -51,13 +52,18 @@ class DashboardController extends Controller
 
     public function updateProfile(Request $request)
     {
+        if (is_string($request->input('username'))) {
+            $request->merge(['username' => strtolower(trim($request->input('username')))]);
+        }
         $data = $request->validate([
+            'username' => ['sometimes', 'required', 'string', 'min:3', 'max:40', 'regex:/^[a-z0-9_.-]+$/', Rule::unique('users', 'username')->ignore($request->user())],
             'name' => 'required|string|max:90', 'program_studi' => 'nullable|string|max:100',
             'current_password' => 'nullable|required_with:password|current_password',
             'password' => 'nullable|string|min:8|max:72|confirmed',
         ]);
         $user = $request->user();
         $user->name = $data['name'];
+        $user->username = $data['username'] ?? $user->username;
         if ($user->role === 'mahasiswa') {
             $user->program_studi = $data['program_studi'] ?? null;
         }

@@ -13,7 +13,7 @@ class AccountActive
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
-        if (! $user->active || ! isset(User::ROLES[$user->role])) {
+        if (! $user->active || $user->archived_at !== null || ! isset(User::ROLES[$user->role])) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
